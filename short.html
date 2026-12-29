@@ -1918,8 +1918,8 @@ $('.read-here').onclick=()=>{
    button.setAttribute('aria-pressed',String(!audio.paused))
  }
  function play(){
-   audio.volume=0
-   if(audio.volume!==0 && !gain && window.AudioContext){
+   audio.volume=.001
+   if(audio.volume>.01 && !gain && window.AudioContext){
      try{
        context=new AudioContext()
        const level=context.createGain()
@@ -1929,9 +1929,12 @@ $('.read-here').onclick=()=>{
      }catch{}
    }
    if(gain){context.resume();gain.value=0}
-   audio.play().catch(()=>{
+   audio.play().catch(error=>{
      sync()
-     if(audio.paused)button.title='播放失败，点击重试'
+     if(audio.paused && error.name==='NotAllowedError'){
+       button.title='轻触页面开启背景音乐'
+       button.setAttribute('aria-label',button.title)
+     }
    })
  }
  audio.onplaying=()=>{
@@ -1953,10 +1956,16 @@ $('.read-here').onclick=()=>{
    if(audio.paused)play()
    else audio.pause()
  }
- document.querySelector('.begin').addEventListener('click',()=>{
-   if(!manual && audio.paused)play()
- },{once:true})
+ function start(e){
+   if(manual || button.contains(e.target))return
+   if(audio.paused)play()
+   else if(gain && context.state==='suspended')context.resume()
+ }
+ for(const event of ['click','touchend','keydown','WeixinJSBridgeReady']){
+   document.addEventListener(event,start,{capture:true,passive:true})
+ }
  sync()
+ play()
 })()
 </script>
 <!-- /music --></body>

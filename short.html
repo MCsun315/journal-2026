@@ -513,6 +513,46 @@ article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="
  .running{min-width:0}
 }
 @media(max-width:370px){.bar{padding:0 3vw}.brand .logo{display:none}.reading .bar:has(.running:not(:empty)) .brand .logo{display:block;width:28px}}
+
+/* Mobile reading */
+@media screen and (max-width:740px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  :root{--gutter:clamp(18px,5.6vw,32px)}
+  .bar{padding-inline:4vw}
+  .tools{gap:clamp(9px,3vw,18px);flex:none}
+  .type-size{padding:1px}
+  .type-size button{width:clamp(36px,10vw,43px);height:38px;position:relative}
+  .type-size button:after{content:"";position:absolute;inset:-3px 0}
+  .reading .running:not(:empty){display:flex;align-items:center;min-height:44px;margin:0 4px;letter-spacing:.015em}
+  .reading .bar:has(.running:not(:empty)) .logo{width:34px;margin-right:0}
+  article{line-height:1.9;letter-spacing:.018em;line-break:strict;overflow-wrap:anywhere}
+  .writing p+p{margin-top:.9em}
+  .writing p{text-wrap:pretty}
+  html[data-reading-size="大"] article{line-height:1.8;letter-spacing:.01em}
+  html[data-reading-size="大"] .writing .lead{font-size:1.12em}
+  .chapter .chapter-title{margin-bottom:1.6rem}
+  .chapter-title h2{line-height:1.48;text-wrap:balance}
+  .chapter-title .place{margin-bottom:.48rem}
+  .leaf figure{margin:1.5rem auto 1.8rem}
+  .leaf figure .album{margin-block:0}
+  .chapter .spread{gap:1.45rem}
+  .chapter .spread .writing{width:100%}
+  .writing .album.row,.writing .album.wide{max-width:100%}
+  .print img{display:block}
+}
+@media screen and (max-width:370px){
+  .bar{padding-inline:3vw}
+  .type-size button{width:34px;height:36px}
+  .tools{gap:9px;letter-spacing:0}
+  .reading .bar:has(.running:not(:empty)) .brand .logo{width:25px;margin-left:-3px}
+  .reading .running:not(:empty){font-size:.83rem;margin-inline:3px}
+  .chapter-title h2{font-size:6.45vw}
+}
+@media screen and (orientation:landscape) and (max-height:480px){
+  :root{--bar:3.15rem}
+  .reading .bar{background:#fcf8f0}
+  .writing{max-width:35rem}
+}
 </style>
   
 <template id="licenses">Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font
@@ -1734,6 +1774,8 @@ const book=$('#plates'),grid=$('.plate-grid'),viewer=$('#viewer'),art=all('.prin
 const sections=all('#journey,section.chapter,#end'),heads=all('.group .contents-title')
 const blocks=all('article [data-md]'),key='julu-short-line'
 let active=-1, pending=0, timer=0, mark
+const compactHeader=matchMedia('(max-width:740px)')
+compactHeader.addEventListener('change',()=>{active=-1;update()})
 try{mark=localStorage.getItem(key)}catch{}
 const saved=blocks.find(b=>b.dataset.md===mark)
 function nameOf(n){return n===0?'开篇':n===21?'尾声':sections[n].querySelector('h2').textContent}
@@ -1748,7 +1790,8 @@ function update(){
  let n=sections.findLastIndex(s=>s.getBoundingClientRect().top<innerHeight*.34)
  if(n!==active){
   active=n
-  running.textContent=n<0?'':nameOf(n)
+  running.setAttribute('aria-label',n<0?'':nameOf(n))
+  running.textContent=n<0?'':(compactHeader.matches&&n>0&&n<21?'第'+n+'章':nameOf(n))
   running.href='#'+(sections[n]?.id||'cover')
   heads.forEach((a,i)=>a.classList.toggle('here',i===n))
  }
@@ -1793,6 +1836,7 @@ $('.read-here').onclick=()=>{
  group.setAttribute('aria-label','正文字号')
  const key='journal-2026-font-size', sizes={小:0.89,中:1,大:1.24}
  function apply(label){
+   document.documentElement.dataset.readingSize=label
    document.documentElement.style.setProperty('--reading-scale',sizes[label])
    for(const b of group.children)b.setAttribute('aria-pressed',String(b.textContent===label))
  }

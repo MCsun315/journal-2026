@@ -137,10 +137,10 @@ h1 {font:400 clamp(2.65rem,5.26vw,10rem)/1.28 var(--brush);letter-spacing:.035em
 /* Reading spreads */
 article {font:1.1875rem/2.18 var(--book);letter-spacing:.043em}
 .writing {width:min(100% - var(--gutter)*2,34em);margin-inline:auto}
-.writing p {text-align:justify;text-justify:inter-ideograph;text-wrap:pretty}
+.writing p {text-align:start;text-justify:none;text-wrap:wrap}
 .keep {white-space:nowrap}
 .writing p+p {margin-top:1.22em}
-.writing .emphasis, .writing .lead, .writing .voice {text-align:start;text-wrap:pretty}
+.writing .emphasis, .writing .lead, .writing .voice {text-align:start;text-wrap:wrap}
 .writing .lead {font-size:1.24em;font-weight:600;line-height:1.85}
 .writing .voice {color:var(--red);font-size:1.1em;font-weight:600}
 .writing .emphasis {font-size:1.12em;line-height:2.07;letter-spacing:.055em}
@@ -473,7 +473,7 @@ article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="
  .actions:before{content:"";order:-1;display:none}
  #viewer div{gap:0}
  #viewer span{font-size:.9rem}
- .writing p[data-md="27"],.writing p[data-md="33"],.writing p[data-md="137"]{text-align:start;text-wrap:balance}
+
 }
 @media(max-width:460px){.actions{display:grid;grid-template-columns:auto auto;justify-items:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print:hover{transform:none}}
@@ -521,7 +521,7 @@ article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="
   .reading .bar:has(.running:not(:empty)) .logo{width:34px;margin-right:0}
   article{line-height:1.9;letter-spacing:.018em;line-break:strict;overflow-wrap:anywhere}
   .writing p+p{margin-top:.9em}
-  .writing p{text-wrap:pretty}
+  .writing p{text-wrap:wrap}
   html[data-reading-size="大"] article{line-height:1.8;letter-spacing:.01em}
   html[data-reading-size="大"] .writing .lead{font-size:1.12em}
   .chapter .chapter-title{margin-bottom:1.6rem}
@@ -546,6 +546,35 @@ article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="
   :root{--bar:3.15rem}
   .reading .bar{background:#fcf8f0}
   .writing{max-width:35rem}
+}
+@font-face{font-family:Pages;src:url(cd82d33a12b124f4ec.woff2) format("woff2");font-display:swap;unicode-range:U+51C9,U+5C3F,U+5E2E,U+62E6,U+6492,U+6B23,U+6DC7,U+6DCB,U+71AC,U+7275,U+8036,U+8D27,U+8D4F,U+9017,U+9690,U+971E}
+
+/* Keep the chapter heading separate from reading controls. */
+@media screen and (max-width:1000px){
+  html{scroll-padding-top:6.3rem}
+  #masthead .bar{display:grid;grid-template-columns:auto 1fr;grid-template-rows:3.22rem auto;height:auto;align-items:center}
+  #masthead .tools{grid-column:2;grid-row:1;justify-self:end}
+  #masthead .brand{grid-column:1;grid-row:1;gap:5px}
+  #masthead .brand span{display:block;font:500 .93rem var(--book);letter-spacing:.04em}
+  #masthead .brand .logo{width:38px;margin:0}
+  #masthead #chapters{display:none}
+  #masthead .running{display:none}
+  #masthead.reading .running:not(:empty){
+    grid-column:1/-1;grid-row:2;display:block;white-space:normal;overflow:visible;
+    text-overflow:clip;text-align:center;font:500 clamp(14px,3.9vw,17px)/1.5 var(--book);
+    letter-spacing:.025em;color:#713724;margin:0;padding:5px 0 8px;min-height:0;
+    border:0;border-top:1px solid #a5755033;text-wrap:balance
+  }
+  #masthead .tools{gap:clamp(10px,3.5vw,22px)}
+  #masthead .type-size button{height:34px;width:clamp(34px,9.4vw,42px)}
+  #masthead .open-route,#masthead #gallery{font-size:15px;letter-spacing:.035em}
+  article .writing p[data-md]{text-justify:none;word-spacing:normal;text-spacing-trim:space-all;font-kerning:none}
+  article .writing p[data-md]:not(.emphasis):not(.voice):not(.lead){letter-spacing:0}
+}
+@media screen and (max-width:369px){
+  #masthead .brand .logo{display:none}
+  #masthead .tools{gap:10px}
+  #masthead .brand span{font-size:14px}
 }
 </style>
 <template id="licenses">Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font
@@ -1767,7 +1796,7 @@ const book=$('#plates'),grid=$('.plate-grid'),viewer=$('#viewer'),art=all('.prin
 const sections=all('#journey,section.chapter,#end'),heads=all('.group .contents-title')
 const blocks=all('article [data-md]'),key='julu-2026-line'
 let active=-1, pending=0, timer=0, mark
-const compactHeader=matchMedia('(max-width:740px)')
+const compactHeader=matchMedia('(max-width:1000px)')
 compactHeader.addEventListener('change',()=>{active=-1;update()})
 try{mark=localStorage.getItem(key)}catch{}
 const saved=blocks.find(b=>b.dataset.md===mark)
@@ -1784,7 +1813,7 @@ function update(){
  if(n!==active){
   active=n
   running.setAttribute('aria-label',n<0?'':nameOf(n))
-  running.textContent=n<0?'':(compactHeader.matches&&n>0&&n<21?'第'+n+'章':nameOf(n))
+  running.textContent=n<0?'':(compactHeader.matches&&n>0&&n<21?'第'+n+'章 · '+nameOf(n).replace(/^[^、]+、/,''):n===21?'尾声 · 等门铃响':nameOf(n))
   running.href='#'+(sections[n]?.id||'cover')
   heads.forEach((a,i)=>a.classList.toggle('here',i===n))
  }
@@ -1853,5 +1882,75 @@ $('.read-here').onclick=()=>{
  try{label=localStorage.getItem(key)}catch{}
  apply(Object.keys(sizes).includes(label)?label:'中')
 })()
-</script></body>
+</script><!-- music --><style>
+#music{display:grid;place-items:center;width:36px;height:42px;color:#754d3f;flex:none}
+#music svg{width:21px;height:21px}
+#music[aria-pressed=true]{color:var(--red)}
+#music[aria-pressed=true] .slash{display:none}
+@media(max-width:439px){
+ #masthead .brand .logo{display:none}
+ #masthead .tools{gap:2vw}
+}
+@media(max-width:359px){
+ #masthead .brand span{display:none}
+ #masthead .brand .logo{display:block;width:30px}
+}
+</style>
+<audio id="bgm" loop preload="none" src="bgm.mp3"></audio>
+<script>
+;(()=>{
+ const audio=document.getElementById('bgm'), button=document.createElement('button')
+ button.type='button'
+ button.id='music'
+ button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.4" fill="currentColor"/><ellipse cx="17" cy="15" rx="3" ry="2.4" fill="currentColor"/><path class="slash" d="M3 3l18 18"/></svg>'
+ document.querySelector('#masthead .tools').append(button)
+ let manual=false, frame, gain, context
+ function sync(){
+   button.title=audio.paused?'播放背景音乐 · 去北极忘记你':'暂停背景音乐'
+   button.setAttribute('aria-label',button.title)
+   button.setAttribute('aria-pressed',String(!audio.paused))
+ }
+ function play(){
+   audio.volume=0
+   if(audio.volume!==0 && !gain && window.AudioContext){
+     try{
+       context=new AudioContext()
+       const level=context.createGain()
+       level.connect(context.destination)
+       context.createMediaElementSource(audio).connect(level)
+       gain=level.gain
+     }catch{}
+   }
+   if(gain){context.resume();gain.value=0}
+   audio.play().catch(()=>{
+     sync()
+     if(audio.paused)button.title='播放失败，点击重试'
+   })
+ }
+ audio.onplaying=()=>{
+   sync()
+   cancelAnimationFrame(frame)
+   const start=performance.now()
+   function fade(){
+     if(audio.paused)return
+     const t=Math.min(1,(performance.now()-start)/2500)
+     if(gain)gain.value=.2*t
+     else audio.volume=.2*t
+     if(t<1)frame=requestAnimationFrame(fade)
+   }
+   fade()
+ }
+ audio.onpause=sync
+ button.onclick=()=>{
+   manual=true
+   if(audio.paused)play()
+   else audio.pause()
+ }
+ document.querySelector('.begin').addEventListener('click',()=>{
+   if(!manual && audio.paused)play()
+ },{once:true})
+ sync()
+})()
+</script>
+<!-- /music --></body>
 </html>

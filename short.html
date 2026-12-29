@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf6e9">
+  <meta name="description" content="把这一年对折，马德里跨年夜的一颗葡萄，大概会骨碌碌地滚到上海巨鹿路的木地板上。">
+  <meta name="robots" content="noindex,nofollow">
+  <title>从钟声到门铃 · 精简版</title>
+  <link rel="icon" href="499d1fe26165b5af07.svg" type="image/svg+xml">
+  <style>
+@font-face{font-family:Ink;src:url(01e4e1a0f624a37f7b.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pages;src:url(d3514a735df5690c13.woff2) format("woff2");font-display:swap}
+:root {
+  --paper:#fcf8f0; --cover:#fff4e3; --ink:#342a25; --deep:#2c231f; --red:#ae402b; --line:#d8cab6;
+  --book:Pages,"Songti SC",SimSun,serif;
+  --brush:Ink,"Kaiti SC",STKaiti,KaiTi,var(--book);
+  --roman:Baskerville,"Times New Roman",serif;
+  --gutter:max(5vw,1.4rem);
+  --bar:clamp(4.1rem,8.7svh,5.2rem);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body {margin:0;color:var(--ink);background-color:var(--paper);font-family:var(--book);line-break:strict;overflow-wrap:break-word}
+body:after {
+  content:"";pointer-events:none;position:fixed;inset:0;z-index:21;opacity:.13;mix-blend-mode:multiply;
+  background:url('e4f42925291832ef6d.svg') repeat;
+}
+a {color:inherit;text-decoration:none}
+button,a {font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button {border:none;border-radius:0;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+p,h1,h2,figure {margin:0}
+[hidden]{display:none!important}
+img,svg {display:block;max-width:100%}
+::selection {background-color:#edcd9c;color:#382014}
+.icons {width:0;height:0;position:absolute;pointer-events:none}
+.sr-only,.skip:not(:focus) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus {position:fixed;z-index:100;background:var(--paper);padding:1rem;left:1rem;top:1rem}
+#masthead {position:fixed;top:0;left:0;width:100%;z-index:15;transition:background .3s,box-shadow .3s}
+.bar,.brand,.tools,#chapters,.open-route,.year,.begin,.actions,.save,.close,.dialog-bar,.contents-title,.dateline {display:flex;align-items:center}
+.bar {width:100%;height:var(--bar);padding:0 4.55vw;justify-content:space-between}
+.brand {font:1.65rem/1 var(--brush);letter-spacing:.1em;white-space:nowrap;gap:10px}
+.brand span{padding-top:3px}
+.logo {width:62px;height:43px;color:var(--red);margin-left:-12px;transition:transform .4s}
+.brand:hover .logo {transform:translate(3px,-2px) rotate(-5deg)}
+.tools,#chapters {gap:clamp(1.7rem,2.95vw,3.5rem)}
+.tools {font:1rem/1.4 var(--book);letter-spacing:.09em;font-weight:600}
+#chapters a,.open-route {position:relative;display:flex;align-items:center;min-height:44px;white-space:nowrap;transition:color .2s}
+#chapters a::after {position:absolute;content:"";width:105%;left:-3%;height:2px;bottom:3px;background:var(--red);border-radius:50%;transform:scaleX(0) rotate(-3deg);transition:transform .25s}
+#chapters a[aria-current] {color:var(--red)}
+#chapters a[aria-current]::after{transform:scaleX(1) rotate(-3deg)}
+.open-route {gap:10px;letter-spacing:inherit;padding-left:clamp(1.7rem,2.95vw,3.5rem)}
+.open-route::before {content:"";position:absolute;left:0;top:calc(50% - 10px);height:20px;width:1px;background:#ae9176;opacity:.68}
+.open-route svg,.save svg {width:1.35rem;height:1.35rem}
+#masthead.reading {background:#fdf9f1f7;box-shadow:0 1px 0 #6c4e382e}
+.progress {height:2px;position:absolute;bottom:-1px;left:0;right:0;background:var(--red);transform:scaleX(0);transform-origin:left;opacity:.8}
+.cover {
+  height:100vh;height:100svh;min-height:35rem;position:relative;isolation:isolate;overflow:hidden;text-align:center;background:var(--cover);
+  display:grid;place-items:center;
+}
+.scene {position:absolute;z-index:-3;inset:0;display:block;pointer-events:none}
+.scene img{width:100%;height:100%;object-fit:fill}
+.cover:before {content:"";inset:0 0 auto;height:calc(var(--bar) * 2.05);position:absolute;z-index:-2;background:linear-gradient(180deg,#fdf5e7 1%,#fdf5e7f8 28%,#fdf5e7de 48%,#fdf5e700)}
+.soft-fold {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 2vw);width:4vw;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#723b0610 38%,#6430031f 49.8%,#fffffc38 50.5%,#fffffc08 76%,transparent 100%);opacity:.55;mask-image:linear-gradient(transparent 7%,#000 35%,#000 85%,transparent 100%)}
+.title-block {width:100%;display:flex;align-items:center;flex-direction:column;position:absolute;top:42.2%;transform:translateY(-50%)}
+.year {justify-content:center;gap:1.4rem;color:var(--red);height:1.04em;font:italic clamp(2rem,3.55vw,4.6rem)/1 var(--roman);letter-spacing:.05em;font-variant-numeric:lining-nums}
+.year i {height:1px;position:relative;width:clamp(44px,4.6vw,80px);background:linear-gradient(90deg,transparent,currentColor)}
+.year i:after {content:"";width:6px;height:6px;background:currentColor;position:absolute;right:0;top:-2.5px;transform:rotate(45deg)}
+.year i:last-child{transform:rotate(180deg)}
+h1 {font:400 clamp(2.65rem,5.26vw,10rem)/1.28 var(--brush);letter-spacing:.035em;color:var(--deep);padding-left:.035em;margin-top:clamp(1rem,2.3svh,2rem);white-space:nowrap}
+@media (min-aspect-ratio:1001/1000){h1{text-shadow:0 0 .15em #fff3de,0 0 .25em #fff3de,0 0 .35em #fff3de}}
+.incipit {font-size:clamp(1rem,1.42vw,1.75rem);font-weight:500;line-height:1.95;letter-spacing:.105em;color:#4b3a2f;margin:clamp(.95rem,2.7svh,2.5rem) 0 clamp(1.7rem,4.4svh,4rem);text-wrap:balance}
+.incipit span {display:inline-block}
+.begin,.save {position:relative;background-color:var(--red);color:#fff9e8;justify-content:center;
+  border-radius:5px 4px 6px 4px;gap:.7em;letter-spacing:.16em;font-size:clamp(1rem,1.2vw,1.375rem);font-weight:600;line-height:1.5;padding:.82em 1.72em;box-shadow:0 3px 8px #7c432417;transition:transform .25s,background-color .25s,box-shadow .25s}
+.begin:before,.save:before {content:"";position:absolute;inset:3px;border:1px solid #ffe7c069;border-radius:3px;pointer-events:none}
+.begin svg {width:1.33em;height:1.24em}
+.begin span {margin-right:-.16em}
+.begin:focus-visible,.save:focus-visible{outline-color:var(--red)}
+@media (hover:hover) {
+  .begin:hover,.save:hover {background-color:#96301e;transform:translateY(-3px);box-shadow:0 5px 18px #83432824}
+  #chapters a:hover,.open-route:hover,.actions>a:hover,.stops a:hover {color:var(--red)}
+}
+@media (min-aspect-ratio:19/10){
+  .scene img {object-fit:cover;object-position:50% 64%}
+  .title-block{top:42%}h1{font-size:min(5.26vw,10.3svh)}.year{font-size:min(3.5vw,6.1svh)}
+  .incipit{font-size:clamp(1rem,2.55svh,1.65rem);margin-block:2.1svh 3.5svh}
+}
+@media (max-aspect-ratio:7/5) and (min-aspect-ratio:1001/1000) {
+  .scene {top:auto;height:80vw;max-height:100%;mask-image:linear-gradient(0deg,#000 76%,transparent)}
+  .title-block {top:39%}
+  .incipit {font-size:clamp(1rem,1.65vw,1.5rem)}
+}
+@media (max-aspect-ratio:1/1) {
+  .scene {top:auto;height:100%}
+  .scene img {object-fit:fill}
+  .title-block {top:31%}
+  .year {font-size:clamp(2.2rem,6vw,3.7rem);gap:1rem}
+  h1 {font-size:clamp(2.25rem,9.55vw,5.4rem);margin-top:2svh;letter-spacing:.02em}
+  .incipit {font-size:clamp(1rem,2.55vw,1.33rem);margin:2.7svh 0 3.7svh;letter-spacing:.085em}
+}
+@media (max-width:740px) {
+  :root{--bar:3.9rem}
+  .bar{padding:0 5.25vw}
+  .brand {font-size:1.38rem;gap:6px}
+  .logo{width:48px;height:34px;margin-left:-6px}
+  #chapters, .open-route:before {display:none}
+  .open-route{font-size:.9375rem;gap:8px;padding:0}
+  .open-route svg {width:1.18rem;height:1.18rem}
+  .begin {font-size:1rem;padding:.72em 1.55em}
+}
+@media (max-width:540px) and (max-aspect-ratio:1/1) {
+  .cover{min-height:37rem}
+  .title-block{top:32%}
+  .incipit{margin-block:1.05rem 1.65rem;letter-spacing:.045em;font-size:clamp(1rem,4.13vw,1.16rem);line-height:1.93}
+  h1{font-size:10.25vw;letter-spacing:.015em}
+  .year{font-size:2.15rem}
+  .year i{width:2.65rem}
+}
+@media (min-aspect-ratio:2/3) and (max-aspect-ratio:6/5) {
+  .scene{top:auto;height:min(100%,116vw);mask-image:linear-gradient(0deg,#000 86%,transparent)}
+  .title-block{top:34.7%}
+  h1{font-size:clamp(2.44rem,min(9vw,9.2svh),6rem);letter-spacing:.02em}
+  .year{font-size:clamp(1.8rem,5.4svh,3.6rem)}
+  .incipit{font-size:clamp(1rem,2.5vw,1.32rem);margin-block:2.1svh 3.75svh}
+}
+@media (max-height:620px) and (min-aspect-ratio:1/1){
+  :root{--bar:3.1rem}
+  .cover {min-height:24rem}
+  .title-block{top:47%}
+  .year{font-size:1.55rem}
+  h1{font-size:clamp(1.5rem,5.5vw,8.6svh);margin-top:.55rem}
+  .incipit{line-height:1.62;font-size:1rem;margin:.55rem 0 1rem;letter-spacing:.04em}
+  .begin{font-size:.92rem;padding:.6em 1.36em}
+}
+/* Reading spreads */
+article {font:1.1875rem/2.18 var(--book);letter-spacing:.043em}
+.writing {width:min(100% - var(--gutter)*2,34em);margin-inline:auto}
+.writing p {text-align:justify;text-justify:inter-ideograph;text-wrap:pretty}
+.keep {white-space:nowrap}
+.writing p+p {margin-top:1.22em}
+.writing .emphasis, .writing .lead, .writing .voice {text-align:start;text-wrap:pretty}
+.writing .lead {font-size:1.24em;font-weight:600;line-height:1.85}
+.writing .voice {color:var(--red);font-size:1.1em;font-weight:600}
+.writing .emphasis {font-size:1.12em;line-height:2.07;letter-spacing:.055em}
+.dateline {color:#a3412d;justify-content:center;gap:1.05rem;font:italic 1.65rem/1.4 var(--roman);letter-spacing:.045em;margin-bottom:2.25em}
+.dateline i {width:clamp(48px,6vw,95px);height:1px;background:currentColor;position:relative;opacity:.72}
+.dateline i:before,.dateline i:after {content:"";width:5px;height:5px;border-radius:50%;position:absolute;top:-2px;background:currentColor}
+.dateline i:before {left:0}.dateline i:after {right:0}
+.intro {padding:clamp(4.5rem,11vh,10rem) 0 0}
+.spread {width:min(100% - 2 * var(--gutter),67rem);display:grid;grid-template-columns:.95fr 1.16fr;align-items:center;gap:clamp(2rem,7vw,6rem);margin:clamp(6rem,11vw,13rem) auto}
+.spread.reverse {grid-template-columns:1.16fr .95fr}
+.spread.reverse figure{order:1}
+.spread .writing {width:auto}
+.spread figure {position:relative;text-align:center}
+.watercolour {background-image:url(bd9d3c5d93f3cf85c8.webp);background-repeat:no-repeat;background-size:200% 200%;aspect-ratio:1;mix-blend-mode:multiply}
+.tromso {background-position:left top}
+.firenze {background-position:right top}
+.barcelona {background-position:left bottom}
+.paris {background-position:right bottom}
+.spread figcaption {color:#705240;font:italic 1.55rem/1.4 var(--roman);letter-spacing:.04em;transform:rotate(-4deg);margin-top:1rem}
+.still {border-block:1px solid #a49e947d;padding-block:clamp(4rem,7vw,6.5rem);color:#31302e}
+.still .emphasis {margin-top:2.1em}
+.venice {margin-top:clamp(5rem,9vw,10rem)}
+.venice .lead {text-align:center}
+.pass {width:min(23em,100%);aspect-ratio:2.74/1;display:flex;position:relative;transform:rotate(-3deg);margin:2.6em auto 3em;background:linear-gradient(90deg,#366367 0 27%,#f4e5c7 27%);color:#2d5355;border-radius:5px;box-shadow:0 5px 10px rgba(63,42,27,.1);font:1em/1.1 "Courier New",monospace;mask:radial-gradient(circle at 27% 0,transparent .47em,black .5em) top/100% 51% no-repeat,radial-gradient(circle at 27% 100%,transparent .47em,black .5em) bottom/100% 50% no-repeat}
+.stub {display:flex;flex-direction:column;align-items:center;justify-content:center;width:27%;color:#f8edce;border-right:2px dashed #fbf6e4;gap:.35em}
+.stub svg {width:56%}
+.stub b {font:bold 2.15em/1 var(--roman)}
+.stub span{font-size:.64em;font-style:italic}
+.validity {display:grid;align-content:center;padding:.8em 1.65em;flex:1}
+.pass-name,.pass-time {display:flex;justify-content:space-between;align-items:center}
+.pass-name {font:bold 1em/1.2 var(--roman);letter-spacing:.18em;border-bottom:1px solid;padding-bottom:.5em;margin-bottom:.6em}
+.pass-name span {font:normal .73em/1 monospace;letter-spacing:.05em}
+.pass-time {font-size:1.64em;letter-spacing:.01em;line-height:1.1}
+.pass-time time small {display:block;font:bold .47em/1.75 "Courier New",monospace;letter-spacing:.1em}
+.pass-time i {height:1px;width:1em;background:currentColor;margin-top:.84em}
+.chapter-title {width:min(90%,47rem);margin:0 auto 5.25rem;display:flex;align-items:center;gap:clamp(1rem,3vw,3rem)}
+.chapter-title h2 {font:400 clamp(2.5rem,4.9vw,5rem)/1.35 var(--brush);color:var(--red);letter-spacing:.05em}
+.chapter-title:before,.chapter-title:after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c2987c)}
+.chapter-title:after {transform:rotate(180deg)}
+.gaudi {margin-top:0}
+.days {position:relative;margin:2.1em auto 2em;padding-left:1.6em;border-left:1px dashed #b56e50;margin-left:.32em}
+.days p {position:relative;text-align:left}
+.days p:before {content:"";width:.44em;height:.44em;position:absolute;top:.86em;left:calc(-1.82em - .5px);background:var(--red);border-radius:100%;box-shadow:0 0 0 .28em var(--paper)}
+.days em {color:var(--red);font-weight:bold;font-style:normal}
+.gaudi .emphasis {color:#813b29}
+.azulejos {width:7.5rem;height:2.5rem;background:url(b669df2953f9f443d2.svg) left center/2.5rem repeat-x;margin:3.65rem auto 0;transform:rotate(-4deg);opacity:.92}
+.november {margin-bottom:clamp(5.5rem,11vw,13rem)}
+#return {padding-top:clamp(4rem,8.7vw,9rem);background:linear-gradient(180deg,#f0f0ef,#e0e6ec 43%,#e9e9e9 70%,var(--paper));color:#283044}
+#return .writing p {text-align:center;text-wrap:balance}
+#return .lead {margin-bottom:1.8em}
+.hometown {position:relative;margin:clamp(3rem,6.5vw,7rem) auto 0;width:100%;isolation:isolate}
+.hometown img {width:100%;height:clamp(31rem,50vw,100svh);object-fit:cover;object-position:51% 50%}
+.hometown:before {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b2e5555,#18254477 52%,#14253f33)}
+.hometown figcaption {position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff9ec;text-shadow:0 2px 18px #182448}
+.hometown p {font:400 clamp(2.85rem,6vw,6rem)/1.4 var(--brush);letter-spacing:.06em;padding-left:.5em}
+.hometown strong {font-weight:400}
+.far {width:min(100% - var(--gutter)*2,44em);padding-block:clamp(4rem,9vw,10rem)}
+.far .emphasis {font-size:clamp(1.42rem,2vw,2rem);letter-spacing:.05em;line-height:1.85;text-wrap:balance!important}
+#end {text-align:center;padding:clamp(4rem,7.5vw,8rem) 0 6rem}
+.last {border-top:1px solid var(--line);padding-top:clamp(4rem,8vw,9rem)}
+.at-home img {width:min(90%,36rem);margin:3.4rem auto 1.75rem;height:auto;mix-blend-mode:multiply}
+.at-home p {font:400 clamp(1.55rem,3.2vw,3.25rem)/1.5 var(--brush);padding-inline:1rem;letter-spacing:.025em;text-wrap:balance}
+.at-home em {color:var(--red);font-style:normal}
+.goodbye {font-size:1em;letter-spacing:.085em;margin:clamp(4rem,8vw,9rem) var(--gutter) 0;text-wrap:balance}
+.actions {justify-content:center;gap:2.5rem;margin-top:4.2rem}
+.actions>a {font-size:1rem;line-height:2.75rem;border-bottom:1px solid #b49981}
+.save {font-size:1rem;padding:.78em 1.48em;letter-spacing:.1em}
+[data-stop] {scroll-margin-top:15vh}
+[data-stop].glint {animation:glint 2s ease-out}
+@keyframes glint {0%,28%{background:#eecca66e}100%{background:transparent}}
+/* Index and invitation */
+html:has(dialog[open]) {overflow:hidden}
+dialog {border:0;padding:0;color:var(--ink);background-color:var(--paper);box-shadow:0 15px 75px #341b0e31;max-width:100%;width:min(31rem,100vw);overscroll-behavior:contain}
+dialog::backdrop {background:#2b1e1861;backdrop-filter:blur(3px)}
+#route {height:100%;height:100dvh;max-height:none;margin:0 0 0 auto}
+#route[open]{animation:unfold .27s cubic-bezier(.2,.75,.23,1)}
+@keyframes unfold{from{transform:translateX(4rem);opacity:0}to{transform:none;opacity:1}}
+.dialog-bar {justify-content:space-between;position:sticky;top:0;background:var(--paper);padding:1rem 1.65rem 1rem 2.25rem;z-index:3;border-bottom:1px solid var(--line)}
+.dialog-bar h2 {font:400 1.85rem/1.1 var(--brush);letter-spacing:.08em}
+.close {height:44px;width:44px;position:relative;justify-content:center}
+.close:before,.close:after {content:"";position:absolute;width:24px;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.close:after {transform:rotate(-45deg)}
+.close:hover {color:var(--red)}
+.stops {padding:0 2.25rem 2.5rem}
+.contents-title {font-size:1.08rem;font-weight:600;gap:1em;min-height:4rem;color:#983823}
+.contents-title span {color:#736055;font-size:.92rem;font-weight:400}
+.group {border-top:1px solid var(--line);padding-bottom:1.15rem}
+.stoplist {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem}
+.stoplist a {min-height:2.85rem;font-size:1rem;display:flex;align-items:center;gap:.78rem}
+.stoplist a:before {content:"";display:block;flex:none;width:5px;height:5px;transform:rotate(45deg);border:1px solid #ad8e6f}
+.stoplist a[aria-current] {color:var(--red);font-weight:bold}
+.stoplist a[aria-current]:before,.stoplist a:hover:before {border-color:var(--red);background:var(--red)}
+@media (max-width:950px){
+  .spread {gap:4.5vw;grid-template-columns:.85fr 1.15fr}
+  .spread.reverse {grid-template-columns:1.15fr .85fr}
+  article {font-size:1.1rem}
+  .spread figcaption {font-size:1.375rem;margin-top:.5rem}
+}
+@media (max-width:740px){
+  article {font-size:1.0625rem;line-height:2.06;letter-spacing:.028em}
+  .intro {padding-top:4.15rem}
+  .dateline {font-size:1.3rem;margin-bottom:1.95em}
+  .spread {display:flex;flex-direction:column;gap:2.35rem;margin-block:5rem}
+  .spread.reverse figure {order:0}
+  .spread figure {width:min(83%,21.5rem)}
+  .spread figcaption{font-size:1.25rem}
+  .writing p+p {margin-top:1.15em}
+  .writing .lead {font-size:1.21em}
+  .writing .emphasis{font-size:1.1em}
+  .still{padding-block:3.45rem}
+  .still .emphasis {margin-top:2em}
+  .wide-break {display:none}
+  .pass {font-size:min(3.75vw,1.06rem);margin:2.8em auto}
+  .chapter-title {margin-bottom:3rem}
+  .gaudi {margin-top:0}
+  .days {padding-left:1.15em}
+  .days p:before {left:calc(-1.37em - .5px)}
+  .azulejos {margin-top:2.75rem}
+  .hometown img {height:clamp(27rem,65svh,35rem);object-position:44% center}
+  .far .emphasis {font-size:1.4rem;margin-top:2.4rem}
+  #end {padding:1.2rem 0 5rem}
+  .at-home img {margin-top:2.15rem}
+  .at-home p {font-size:6.45vw;letter-spacing:0;padding-inline:0}
+  .actions {margin-top:2.75rem;gap:1.8rem}
+  .goodbye {letter-spacing:.025em;padding-inline:.3rem}
+  .dialog-bar {padding:.65rem 1rem .65rem 1.4rem}
+  .dialog-bar h2 {font-size:1.6rem}
+  .stops{padding-inline:1.4rem}
+  .contents-title {min-height:3.8rem}
+  .contents-title span {font-size:.87rem}
+  .stoplist {gap:0 .3rem}
+  .stoplist a {gap:.56rem}
+}
+@media (max-width:370px) {
+  .stoplist a{font-size:.93rem;gap:.4rem}
+  .contents-title {gap:.6rem}
+  .contents-title span {font-size:.8125rem}
+  .incipit{letter-spacing:0}
+  .days {padding-left:.65em;margin-left:.2rem}
+  .days p:before {left:calc(-.87em - .5px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto}
+  *,*::before,*::after {transition:none!important;animation:none!important}
+}
+@media print{
+  body {background:white}
+  #masthead,.begin,.actions,dialog,.skip,body:after{display:none!important}
+  .cover{height:84vh;min-height:0;break-after:page}
+  .scene img{object-fit:cover}
+  .title-block{top:32%}
+  .writing, .spread, figure {break-inside:avoid}
+  .intro {padding-top:0}
+  .spread,.venice,.november,.still,.far,.last,.chapter-title {margin-block:2rem;padding-block:0}
+  article{font-size:12pt}
+  *{print-color-adjust:exact}
+}
+
+/* Long chapter titles, quotations and signature in the full manuscript. */
+.chapter {margin-top:clamp(5rem,10vw,9rem);scroll-margin-top:3.5rem}
+.chapter-title {margin-bottom:clamp(2.4rem,5vw,4rem);text-align:center}
+.chapter-title h2 {font-size:clamp(1.65rem,3.35vw,2.85rem);line-height:1.5;text-wrap:balance;max-width:94%}
+.chapter-title:before,.chapter-title:after {flex-shrink:0}
+.chapter-title .phrase {display:inline-block;max-width:100%}
+.writing h3 {font:400 clamp(1.55rem,2.7vw,2.1rem)/1.6 var(--brush);color:var(--red);margin-block:2.4em 1.2em;text-align:center}
+.writing blockquote {margin:1.7em 0}
+.writing blockquote .voice {font-weight:400}
+.still blockquote .voice {color:inherit}
+.chapter .still {margin-top:clamp(3rem,6vw,5rem)}
+.chapter-title + .venice,.chapter-title + .north {margin-top:0}
+.chapter .spread {margin-block:clamp(3.5rem,6vw,5.5rem)}
+.chapter .chapter-title + .spread {margin-top:0}
+.chapter .days:first-child {margin-top:0}
+#end .last {padding-top:0;border-top:0}
+#end .last p:last-child {text-align:start;text-wrap:balance}
+#end .at-home p {font-size:clamp(1rem,4.65vw,2.55rem);line-height:1.85;padding-inline:.25rem;letter-spacing:0}
+#end .at-home strong {font-weight:400}
+#end .at-home p:last-child {color:var(--red)}
+#end .goodbye {margin-top:3.25rem}
+#end .goodbye p:first-child {font-size:1.55em;font-family:var(--brush)}
+#end .goodbye p:first-child em {font-style:normal}
+#route .contents-title {line-height:1.6;padding-block:.45rem;flex-wrap:nowrap}
+#route .contents-title span {min-width:0;flex:1;text-wrap:pretty}
+#route .stoplist a {line-height:1.55}
+@media(max-width:740px){
+  .chapter-title {gap:.5rem}
+  .chapter-title h2 {font-size:clamp(1.48rem,6.45vw,2rem);letter-spacing:.025em}
+  #route .group {padding-bottom:.6rem}
+  #end {padding-top:5.5rem}
+}
+.album{display:flex;justify-content:center;align-items:center;gap:clamp(6px,1.3vw,21px);margin:clamp(2rem,4vw,4rem) auto;position:relative;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
+.album.row,.album.wide{width:min(90vw,54rem)}
+.album.solo{width:min(94%,29rem)}
+.album.quiet{width:min(72%,19rem)}
+.print{display:block;min-width:0;cursor:zoom-in;transition:transform .25s;flex:var(--ratio) 1 0%}
+.print img{width:100%;height:auto}
+.spread .print{mix-blend-mode:multiply;width:100%}
+@media(hover:hover){.print:hover{transform:translateY(-4px)}}
+@media(max-width:600px){
+.album.row:has(:nth-child(3)){display:grid;grid-template-columns:1fr 1fr}
+.album.row:has(:nth-child(3)) .print:nth-child(2){grid-column:1/3;grid-row:1;width:68%;margin:auto}
+}
+#viewer{background:#171b20;color:#fff;width:100vw;max-height:none;height:100dvh;margin:auto}
+#viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#viewer img{object-fit:contain;width:100%;height:calc(100% - 80px);padding:12px;touch-action:pan-y pinch-zoom}
+#viewer div{display:flex;align-items:center;gap:1vw;font:16px Georgia,serif}
+#viewer button{font:26px Georgia;width:50px;height:54px}
+#viewer span{min-width:88px;text-align:center}
+
+/* Reading edition */
+.album{margin:clamp(1.7rem,3.3vw,3.25rem) 0;gap:clamp(.55rem,1.4vw,1.4rem)}
+.album.row,.album.wide{width:min(88vw,52rem)}
+.album.solo{width:min(96%,27rem)}
+.album.quiet{width:min(76%,18rem)}
+.album:last-child{margin-bottom:0}
+.arno .album{width:56%;margin-top:1.6rem}
+.leaf{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:clamp(2.6rem,6vw,5rem);width:min(88vw,62rem);position:relative;left:50%;transform:translateX(-50%);margin:clamp(3rem,6vw,5rem) 0}
+.leaf.right{grid-template-columns:1.18fr 1fr}
+.leaf.left figure{grid-column:1;grid-row:1}
+.leaf:first-child{margin-top:0}
+.leaf:last-child{margin-bottom:0}
+.leaf figure{min-width:0}
+.leaf .album{margin:0 auto;left:auto;transform:none;width:min(100%,24rem)}
+.leaf .quiet{width:min(88%,20rem)}
+.leaf figcaption,.spread figcaption{text-align:center;font:italic 1.3rem/1.4 var(--roman);color:#855e47;letter-spacing:.05em;transform:none;margin-top:.55rem}
+.leaf figcaption:before,.leaf figcaption:after{content:"";display:inline-block;vertical-align:middle;width:1.5rem;height:1px;background:#cba98a;margin:0 .8rem}
+.writing [data-md="135"],.writing [data-md="393"]{text-align:center;text-wrap:balance;color:#813e2b;line-height:1.95;margin:2.3em auto 1.2em;max-width:26em;font-size:1.1em}
+.writing [data-md="135"]+.album{margin-top:1.6em}
+.chapter-title h2{line-height:1.42}
+@media screen and (min-width:901px){
+ article{line-height:2.02;letter-spacing:.035em}
+ .writing p+p{margin-top:1.04em}
+ .chapter{margin-top:clamp(5rem,8vw,7.25rem)}
+ .chapter .spread{gap:5vw;max-width:62rem}
+ .seine figure{position:sticky;top:calc(var(--bar) + 1rem);align-self:start}
+ .seine .print img{max-width:calc((100svh - var(--bar) - 6rem)*.75);margin:auto}
+}
+@media(max-width:900px){
+ .leaf,.leaf .passage{display:contents}
+ .leaf figure{margin:1.7rem auto 2.05rem}
+ .leaf figcaption,.spread figcaption{font-size:1.08rem;margin-top:.38rem}
+ .leaf .album{width:min(93%,23rem)}
+ .leaf .quiet{width:min(76%,18rem)}
+ .writing p+.leaf .passage p:first-child{margin-top:1em}
+ .album.row,.album.wide{width:calc(100vw - var(--gutter)*2)}
+}
+@media(max-width:740px){
+ article{line-height:1.95;letter-spacing:.025em}
+ .writing p+p{margin-top:1em}
+ .chapter{margin-top:4.5rem}
+ .chapter-title{margin-bottom:2rem}
+ .chapter .spread{gap:1.8rem;margin-block:2.3rem}
+ .spread figure{width:min(92%,22rem)}
+ .album.row:has(:nth-child(3)){display:flex}
+ .album.row:has(:nth-child(3)) .print:nth-child(2){margin:0;width:auto}
+ .album.row:has([data-paint="28"]),.album.row:has([data-paint="36"]){flex-direction:column}
+ .album.row:has([data-paint="28"]) .print,.album.row:has([data-paint="36"]) .print{flex:none;width:100%}
+ .album.row:has([data-paint="28"]) .print:first-child,.album.row:has([data-paint="36"]) .print:last-child{width:60%}
+ .writing [data-md="135"],.writing [data-md="393"]{font-size:1.04em}
+}
+/* Binding, running titles and plates */
+:root{--bar:clamp(3.7rem,7.6svh,4.45rem)}
+.bar{padding:0 4vw}
+#masthead.reading{background:#fcf8f0f2;backdrop-filter:blur(14px)}
+.tools,#chapters{gap:clamp(1rem,2.1vw,2.4rem)}
+.open-route{padding-left:0;gap:.5em}
+.open-route:before{display:none}
+#gallery{display:flex;align-items:center;gap:.54em;min-height:44px;letter-spacing:inherit;white-space:nowrap}
+#gallery svg{width:1.05em;height:1.05em}
+#gallery:hover,#revisit:hover,.running:hover{color:var(--red)}
+#chapters{border-right:1px solid var(--line);padding-right:2vw}
+.running{flex:1;margin:0 2.4vw;padding-left:2vw;font-size:.9rem;letter-spacing:.055em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#795b49}
+.running:not(:empty){border-left:1px solid var(--line)}
+.running:empty{visibility:hidden}
+#resume{position:absolute;bottom:5.5%;padding:.6rem 1.3rem;background:#fff9edea;color:#713624;border-radius:2rem;font:600 .95rem/1.55 var(--book);box-shadow:0 3px 18px #32190027}
+#resume:after{content:"   →"}
+.incipit em{font-style:normal;letter-spacing:.16em}
+.begin{padding:.8em 1.55em}
+.chapter-title{display:block;width:92%;max-width:64rem;margin-bottom:clamp(2.2rem,4vw,3.8rem)}
+.chapter-title:before,.chapter-title:after{display:none}
+.chapter-title h2{max-width:100%;margin:0 auto;font-size:clamp(1.63rem,3.18vw,3.1rem);letter-spacing:.04em}
+.place{font:italic clamp(1.08rem,1.6vw,1.4rem)/1.4 var(--roman);color:#846145;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:.65rem}
+.place:before,.place:after{content:"";height:1px;width:clamp(1.7rem,5vw,4.8rem);background:linear-gradient(90deg,transparent,#bca085)}
+.place:after{transform:rotate(180deg)}
+article .writing p:is([data-md="105"],[data-md="181"],[data-md="471"],[data-md="613"],[data-md="659"],[data-md="811"],[data-md="941"],[data-md="1087"],[data-md="1113"]){
+ font-size:1.2em;line-height:1.9;text-align:center;text-wrap:balance;color:#883e30;margin:2.25em auto;max-width:26em}
+article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="1087"],[data-md="811"]):before{
+ content:"";display:block;height:1px;width:3rem;background:#c7a488;margin:0 auto 1.45em}
+.writing p[data-md="601"]{text-align:center;text-wrap:balance}
+.clubs{display:flex;justify-content:center;margin:2.1em auto 1.45em}
+.clubs i{color:#2e423c;border:1px solid #aa958078;background:#fffcf6;width:3.5rem;height:4.9rem;border-radius:.36rem;text-align:center;box-shadow:2px 4px 9px #47321f13;font:1.4rem/4.9rem Georgia;transform:rotate(-11deg)}
+.clubs i+i{margin-left:-.65rem;transform:rotate(10deg)}
+.grapes{width:4.4rem;margin:3.2rem auto 2.2rem}
+#end{background:linear-gradient(to bottom,transparent 62%,#f5e8d4 100%);padding-bottom:4rem}
+#end .at-home img{width:min(94vw,43rem);margin:2.6rem auto 2.25rem}
+#end .goodbye{color:#71523f;font-size:.92em;margin-top:2.5rem}
+#end .goodbye p:first-child{font-size:1.95em}
+.actions{margin:3rem auto 0;gap:2rem;flex-wrap:wrap}
+#revisit{font-size:1rem;line-height:2.75rem;border-bottom:1px solid #b49981}
+#route .here span{font-weight:bold;color:var(--red)}
+#route .here:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+#route .dialog-bar,#plates .dialog-bar{border-bottom:1px solid var(--line);padding: .7rem 1.1rem .7rem 1.55rem}
+#plates{width:min(66rem,100%);height:100dvh;max-height:none;margin:0 0 0 auto}
+#plates small{font:italic 1rem var(--roman);color:#926443}
+.plate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.3rem;padding:1.8rem}
+.plate-grid button{display:flex;flex-direction:column;justify-content:center;gap:.7rem;text-align:left;color:#6f4b39;font-size:.9rem}
+.plate-grid img{width:100%;aspect-ratio:3/4;object-fit:contain;mix-blend-mode:multiply}
+.plate-grid button:hover{color:var(--red);text-decoration:underline}
+#viewer{background:#191918}
+#viewer img{height:calc(100% - 118px);padding:1.1rem 2vw .5rem}
+#viewer button[aria-label="关闭"]{position:absolute;top:.65rem;right:.6rem;background:#151512af;width:44px;height:44px;border-radius:50%}
+#viewer span{font:1rem/1.5 var(--book);color:#faf2df;max-width:62vw}
+#viewer .read-here{font:1rem/1.45 var(--book);width:auto;height:36px;border-bottom:1px solid #bea280;color:#edd5b4}
+#viewer div{gap:1.25rem}
+@media(max-width:1000px){.running{display:none}.plate-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:740px){
+ .tools{gap:1.1rem;font-size:.93rem}
+ .brand{font-size:1.25rem}
+ .brand .logo{width:49px;margin-left:-6px}
+ .bar{padding:0 5vw}
+ .reading .running:not(:empty){display:block;border:0;padding:0;margin:0 1rem 0 0;color:#673d2c;font-size:.91rem}
+ .reading .bar:has(.running:not(:empty)) .brand span{display:none}
+ .reading .bar:has(.running:not(:empty)) .logo{width:39px;margin-right:6px}
+ .place{letter-spacing:.025em;gap:.6em;font-size:1.02rem}
+ .chapter-title h2{font-size:clamp(1.45rem,6.35vw,2rem);letter-spacing:.018em}
+ .plate-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem;gap:1.4rem 1rem}
+ .plate-grid span{font-size:.84rem}
+ .actions{gap:1.3rem 2rem}
+ 
+ .actions:before{content:"";order:-1;display:none}
+ #viewer div{gap:0}
+ #viewer span{font-size:.9rem}
+ .writing p[data-md="27"],.writing p[data-md="33"],.writing p[data-md="137"]{text-align:start;text-wrap:balance}
+}
+@media(max-width:460px){.actions{display:grid;grid-template-columns:auto auto;justify-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print:hover{transform:none}}
+@media(min-width:741px) and (max-width:1000px){
+ .reading .bar:has(.running:not(:empty)) #chapters{display:none}
+ .reading .running:not(:empty){display:block}
+}
+@media(max-width:740px){
+ .reading .running:not(:empty){margin-left:.25rem}
+}
+#viewer button:focus-visible{outline-color:#ffedc4}
+#viewer button:focus:not(:focus-visible){outline:0}
+
+.brand span{font:500 1rem var(--book)}
+.album{margin-block:1.65rem}.album.solo{width:min(85%,23rem)}.album.wide,.album.row{max-width:44rem}
+.leaf{margin-block:2.8rem}.leaf .album{max-width:19rem}.leaf .quiet{max-width:16rem}
+@media(min-width:901px){.chapter .spread{margin-block:3rem}.arno .album{width:43%}.seine figure{align-self:center;position:static}}
+@media(max-width:740px){.brand span{font-size:.85rem}.album.solo{width:80%}.leaf .album{width:78%}}
+
+</style>
+  
+<template id="licenses">Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font
+Name &#x27;Source&#x27;. Source is a trademark of Adobe in the United States
+and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</template>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="book" viewbox="0 0 32 28">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+        <path d="M16 7Q10 2.5 3 4.5L3 22Q10 20 16 24Q22 20 29 22V4.5Q22 2.5 16 7V24"></path>
+        <path d="M6 9Q9.5 8.2 12.5 10M6 13Q9.5 12.2 12.5 14M19.5 10Q23 8.2 26 9M19.5 14Q23 12.2 26 13"></path>
+      </g>
+    </symbol>
+    <symbol id="map" viewbox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M2 5.7 8.5 3l7 2.5L22 3v15.3l-6.5 2.8-7-2.6L2 21zM8.5 3v15.5m7-13V21"></path>
+      </g>
+    </symbol>
+    
+    <symbol id="airplane" viewbox="0 0 48 43">
+      <path d="M2 12 46 2 31 40 20 26 12 31 13 20Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>
+      <path d="M13 20 43 4 18 23 12 31z" fill="#fbebcf"></path><path d="m18 23 12 13L20 22 43 4z" fill="#8a3526"></path>
+    </symbol>
+  </defs>
+</svg>
+<a href="#journey" class="skip">跳至正文</a>
+<header id="masthead">
+  <div class="bar">
+    <a class="brand" href="#cover" aria-label="年终手记，返回封面">
+      <svg viewbox="0 0 76 47" class="logo" aria-hidden="true">
+        <path d="M2 37C18 37 28 25 22 22S9 42 24 41Q34 41 44 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="3.1 4.4"></path>
+        <use href="#airplane" x="33" y="2" width="41" height="37" transform="rotate(-8 53 22)"></use>
+      </svg>
+      <span>手记 · 精简版</span>
+    </a>
+    <a class="running" href="#journey"></a><div class="tools">
+      <nav aria-label="章节导航" id="chapters">
+        <a href="#cover" aria-current="location">封面</a>
+        <a href="#journey">旅途</a>
+        <a href="#return">归途</a>
+        <a href="#end">尾声</a>
+      </nav>
+      <button type="button" id="gallery" aria-haspopup="dialog" aria-controls="plates"><svg viewbox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="7" height="7" rx="1"></rect><rect x="13" y="2" width="7" height="7" rx="1"></rect><rect x="2" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg>画册</button>
+<button type="button" class="open-route" aria-haspopup="dialog" aria-controls="route">
+        <svg aria-hidden="true"><use href="#map"></use></svg>目录
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="cover" class="cover" aria-labelledby="main-title">
+    <picture class="scene" aria-hidden="true">
+      <source media="(min-aspect-ratio: 2/3) and (max-aspect-ratio: 6/5)" srcset="011949d1f8c15aa0df.webp">
+      <source media="(max-aspect-ratio: 1/1)" srcset="e5b7540849091b80b5.webp">
+      <img src="0b43c9c76f1f9a542b.webp" width="1672" height="941" alt="" fetchpriority="high">
+    </source></source></picture>
+    <div class="soft-fold" aria-hidden="true"></div>
+    <div class="title-block">
+      <div class="year" aria-hidden="true"><i></i><span>2026</span><i></i></div>
+      <h1 id="main-title" data-md="1">从钟声到门铃</h1>
+      <p class="incipit" data-md="3"><em>写在二〇二六年的最后几天</em></p>
+      <a class="begin" href="#journey"><svg aria-hidden="true"><use href="#book"></use></svg><span>翻开手记</span></a>
+    </div><a id="resume" hidden href="#journey"></a>
+  </section>
+
+  <article aria-labelledby="main-title">
+    <section id="journey" aria-label="旅途">
+      <div class="writing intro">
+        <div class="dateline">Madrid <i></i> Shanghai</div>
+                  <p data-md="5" id="opening" data-stop="巨鹿路的木地板" class="lead">把这一年对折，马德里跨年夜的一颗葡萄，大概会骨碌碌地滚到上海巨鹿路的木地板上。</p>
+          <p data-md="7">那是我的新家。</p>
+          <p data-md="9">地毯还没挑好。倒想请那颗葡萄先别滚得太远，趁着地板还空着，弯下腰，正好把这一年从头捡起来。</p>
+          <p data-md="11" id="madrid" data-stop="马德里">马德里跨年，钟响一下，吃一颗葡萄。十二颗，正好分给来年的十二个月。</p>
+          <p data-md="13">平日里总觉得一月很长，真到了那一刻，一月还没来得及咽下去，二月就已经到了。</p>
+          <p data-md="15">倘若那时能预先知道一点后来的事，我一定把二月那颗留在嘴里，慢慢尝一尝。</p>
+          <p data-md="17">元旦，我坐在马德里的 Taberna el Arco，饭还没吃完，心已经穿过马约尔广场了。那天的行程排得细，连傍晚的兴致都留了一对括号——王宫夜景（可选）。</p>
+<div class="album wide"><button class="print" data-paint="0" aria-label="放大查看 · 马德里元旦午餐" type="button" style="--ratio:1.3333333333333333"><img loading="lazy" decoding="async" width="1448" height="1086" alt="马德里元旦午餐" src="d96cc0a33747009458.webp"></button></div>
+          
+          <p data-md="21">倘若有人在那张行程单的最下面，替我添上一行“十二月，上海，巨鹿路”，我大概会兴致勃勃地问，那附近有什么好逛的？</p>
+          <p data-md="23">怎么也猜不到，那是往后给人指路，要说“我家就在这儿”的地方。</p>
+      </div>
+      <section class="chapter" id="chapter-1" aria-labelledby="title-25">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Rovaniemi · Helsinki</div><h2 id="title-25" data-md="25">一、北纬六十六度以北</h2></div>
+        <div class="writing">
+          <div class="leaf right"><div class="passage"><p data-md="27" id="rovaniemi" data-stop="罗瓦涅米">离开马德里，一路往北，到了芬兰的罗瓦涅米。</p>
+          <p data-md="29">小时候有一种立体童话书。两手一摊开，一幢小房子便从纸上站了起来。屋顶覆着雪，窗户透着暖黄色的光。</p>
+          <p data-md="31">我们在罗瓦涅米住的，便是那样一幢房子。</p>
+          <p data-md="33">只不过这一回，门开了，连人带行李，真住了进去。</p>
+</div><figure><div class="album solo"><button class="print" data-paint="1" aria-label="放大查看 · 罗瓦涅米的窗" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="罗瓦涅米的窗" src="cd8b9ba9aa5445c64e.webp"></button></div></figure></div>
+          
+          <p data-md="37">有一回打车，我们坐在后排，说了一路中文。总觉得一换回母语，后排便自成一间小小的客厅。车窗外是芬兰，车窗里是中国。</p>
+          <p data-md="39">直到车子抵达目的地，司机才告诉我们，他会说中文，在厦门生活了好多年。</p>
+          <p data-md="41">我生平很少有哪一刻，像那一刻一样，希望自己能把刚刚说过的话，从头到尾，一字不落地回忆起来。</p>
+          
+          <p data-md="45">地图上相隔那么远的两座城市，那天只隔着出租车的前后座。</p>
+          <p data-md="47">在圣诞老人村，吃了烤三文鱼，喝了热红酒。酒还没喝上几口，隔着杯壁，两只手倒先暖了起来。</p>
+          
+          
+          <div class="leaf left"><div class="passage"><p data-md="53">后来，坐上芬兰的夜火车，一路向南。</p>
+          <p data-md="55">我喜欢坐火车告别一座城市。房子渐渐稀疏，树林接过街道，过了好一阵子，远处才又有了人烟。</p>
+</div><figure><div class="album quiet"><button class="print" data-paint="2" aria-label="放大查看 · 芬兰夜车" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="芬兰夜车" src="b07ef0f4cc0c3904bd.webp"></button></div></figure></div>
+          <p data-md="57" id="helsinki" data-stop="赫尔辛基">到了赫尔辛基，海风沿着电车的轨道，一直吹进城里。</p>
+          <p data-md="59">若问我芬兰的首都有什么值得惦记的，得先请你相信，我确实没有记错地方。</p>
+          <p data-md="61">锅包肉。</p>
+<div class="album solo"><button class="print" data-paint="45" aria-label="放大查看 · 赫尔辛基的锅包肉" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="赫尔辛基的锅包肉" src="dc04720b1b6e0aef49.webp"></button></div>
+          <p data-md="63">那是我在欧洲吃过的唯一一顿东北菜，也是相当好吃的一顿东北菜。</p>
+          <p data-md="65">这道菜得趁脆吃。筷子夹起来，外面那层酥壳还挂得住糖醋汁。</p>
+          <p data-md="67">这一趟明明走得很远，写完芬兰，纸上倒捎带着多了一个厦门，一个东北。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-2" aria-labelledby="title-69">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Tromsø</div><h2 id="title-69" data-md="69">二、四个人，一座公园</h2></div>
+        <div class="spread north">
+          <figure>
+          <button class="print" data-paint="5" aria-label="放大查看 · 海上观鲸" type="button" style="--ratio:1.5"><img loading="lazy" decoding="async" width="1536" height="1024" alt="海上观鲸" src="2ecff8455c756c9a5b.webp"></button>
+          
+        </figure>
+        <div class="writing">
+          <p data-md="71" id="tromso" data-stop="特罗姆瑟">再往北，去了挪威的特罗姆瑟。</p>
+          
+          <p data-md="75">我们去海上追鲸鱼，回到岸上，又自己想办法追极光。</p>
+          
+          <p data-md="79">我们四个人一边看极光预报，一边刷小红书。</p>
+          <p data-md="81">平日里，两年前的攻略也能帮人找到一家好餐厅。那几晚，只看照片底下那行小字。</p>
+        </div>
+        </div>
+        <div class="writing">
+          <p data-md="83">几分钟前？</p>
+          <p data-md="85">还是刚刚？</p>
+          <p data-md="87">一有消息，我们四个人便往公园跑。</p>
+          <p data-md="89">那时候才发现，原来“刚刚”是一个如此短暂的词。它得够四个人穿好衣服，跑出门，一路赶到公园。最好还能再多匀出几秒，让人喘口气，抬起头。</p>
+          
+          
+          <p data-md="95">跑起来还好，一站住，冷就追上来了。</p>
+          <p data-md="97">如今再回想起来，我倒很想把记忆停在我们四个人跑去公园的那一段路上。</p>
+          <p data-md="99">刚刚出了门，公园还没到。谁也说不准这一趟能看见什么，身边的人却一个也没少。</p>
+<div class="album row"><button class="print" data-paint="3" aria-label="放大查看 · 四个人" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="四个人" src="e54cf9046ddb2947ff.webp"></button><button class="print" data-paint="4" aria-label="放大查看 · 极光" type="button" style="--ratio:1.3333333333333333"><img loading="lazy" decoding="async" width="1448" height="1086" alt="极光" src="a725dedadbb4b9057a.webp"></button></div>
+          <p data-md="101">如今想把四个人约齐，翻完各自的日历，一顿饭常常就约到了下个月。</p>
+          
+          <p data-md="105" class="emphasis"><strong>那时候，我们拥有一种自己尚未察觉的富有。彼此都有时间，也都愿意为了同一件尚不确定的事情，兴致勃勃地跑上一段路。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-3" aria-labelledby="title-107">
+        <div class="chapter-title"><div class="place" aria-hidden="true">New York · Chicago</div><h2 id="title-107" data-md="107"><span class="phrase">三、这一年，</span><span class="phrase">我过了两次年</span></h2></div>
+        <div class="writing">
+          <p data-md="109">离开特罗姆瑟，回爱丁堡上课。</p>
+          
+          <p data-md="113">当学生有个便利。走得再远，回来以后的日子，课表早替你排好了。</p>
+          
+          <p data-md="117">而我今年的第二个新年，恰好藏在那张课表的空白处。</p>
+          <div class="leaf right"><div class="passage"><p data-md="119" id="new-york" data-stop="纽约">爱丁堡大学的 Reading Week 正赶上春节，于是，我从爱丁堡飞往纽约，找朋友过年。</p>
+          
+          
+          <p data-md="125">飞机飞过大西洋，落了地，路便越走越细。从纽约，到一片街区，到一条街，最后，走到一扇门前。</p>
+</div><figure><div class="album quiet"><button class="print" data-paint="7" aria-label="放大查看 · 春节年货摊" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="春节年货摊" src="d7691492682b2fd0b1.webp"></button></div></figure></div>
+          <p data-md="127">门一开，这趟远行就算到了。</p>
+          <p data-md="129">那是我人生中第一次独自在外面过春节。</p>
+          <p data-md="131">纽约的朋友读到这里，大概要有意见。怎么就独自了？明明大家一起过的。</p>
+          <p data-md="133">可我想了想，两句话都是真的。</p>
+          <p data-md="135">从家里那张饭桌数起，那一年过年，头一回少了我。从纽约朋友家的饭桌数起，那一天，又多了我。</p>
+<div class="album solo"><button class="print" data-paint="9" aria-label="放大查看 · 纽约朋友家的年夜饭" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="纽约朋友家的年夜饭" src="7cb5777526ad842f07.webp"></button></div>
+          <p data-md="137">长到这个年纪，我那双过年用的筷子，头一回挪了这么远。</p>
+          
+          
+          
+          <p data-md="145">在马德里，得仔细听钟，才知道哪一刻该说新年快乐。</p>
+          <p data-md="147">到了纽约，倒觉得人一坐齐，年就到了。</p>
+          <p data-md="149" class="emphasis"><strong>至于二月的那颗葡萄，隔了这么久，终于回过甜来。</strong></p>
+          <p data-md="151" id="chicago" data-stop="芝加哥">后来又去了芝加哥，吃了 local 炸鸡。</p>
+          <p data-md="153">原本想把这几个字改成“品尝了当地的特色炸鸡”，读了一遍，赶紧改了回来。</p>
+          <p data-md="155">还是 local 炸鸡好。</p>
+          <p data-md="157">这几个字里，还坐着一个中英文夹杂、人在芝加哥、肚子正饿的留学生。</p>
+<div class="album row"><button class="print" data-paint="10" aria-label="放大查看 · 芝加哥" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="芝加哥" src="fbdfdae29f452b1c46.webp"></button><button class="print" data-paint="6" aria-label="放大查看 · 芝加哥的 local 炸鸡" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="芝加哥的 local 炸鸡" src="755644f5c413e4510f.webp"></button><button class="print" data-paint="8" aria-label="放大查看 · 芝加哥街头夜色" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="芝加哥街头夜色" src="51e092fbab9aec55ed.webp"></button></div>
+          
+          
+          
+          <p data-md="165">然后，回爱丁堡，继续上课。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-4" aria-labelledby="title-167">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Paris</div><h2 id="title-167" data-md="167">四、巴黎，先写一回</h2></div>
+        <div class="writing">
+          <div class="leaf left"><div class="passage"><p data-md="169" id="paris-one" data-stop="巴黎 · 初访">第一次去巴黎，坐船游塞纳河。</p>
+          <p data-md="171">我连漫无目的地闲逛，都讲究个先后次序。</p>
+          <p data-md="173">那次在船上，却很喜欢有那么一阵子，自己一步也不用走，岸上的风景便慢慢地从眼前经过。</p>
+          
+</div><figure><div class="album solo"><button class="print" data-paint="11" aria-label="放大查看 · 铁塔亮灯" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="铁塔亮灯" src="6c42b59c631823a1d8.webp"></button></div></figure></div>
+          
+          <p data-md="179">那天在船上，我便想好了。</p>
+          <p data-md="181" class="emphasis"><strong>以后，我还要来好多次。</strong></p>
+          
+          <p data-md="185">“下次再来”，有时是临走舍不得，顺口说给自己听的。“好多次”就宽裕了。</p>
+          <p data-md="187">够看一场错过的展览，够换个季节再来。也容得下有一回，睡到自然醒，沿左岸走远些，随便挑座桥，从右岸慢慢走回来。</p>
+          
+          
+          <p data-md="193">至于毕业后去哪里工作，住在哪座城市，那时倒还一件都没想好。</p>
+          <p data-md="195">倒是往后好几次巴黎，都叫我一个人给定了。</p>
+          
+          
+          
+          <p data-md="203">巴黎这两个字，就先在这里写一回。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-5" aria-labelledby="title-205">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Kraków</div><h2 id="title-205" data-md="205"><span class="phrase">五、两组动作之间，</span><span class="phrase">决定去一趟波兰</span></h2></div>
+        <div class="writing">
+          <p data-md="207">从巴黎回来，照例回爱丁堡上课，健身。</p>
+          
+          
+          <p data-md="213">那天和朋友练到一半，不知谁先提了一句，要不一起去趟波兰吧。</p>
+          <p data-md="215">好啊。</p>
+          
+          <p data-md="219">平日里商量练胸还是练背，兴许都比决定去一趟波兰多费些口舌。</p>
+          
+          <p data-md="223" id="krakow" data-stop="克拉科夫">四月，去了克拉科夫。</p>
+          <p data-md="225">沿着老城窄窄的石板路往前走，两旁的旧房子忽然让开，中央集市广场便铺在了眼前。</p>
+          
+<div class="album row"><button class="print" data-paint="44" aria-label="放大查看 · 克拉科夫石板街" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="克拉科夫石板街" src="b39f85cfa87e81247f.webp"></button><button class="print" data-paint="12" aria-label="放大查看 · 广场钟楼" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="广场钟楼" src="6bdc5cad6fcab4cc6c.webp"></button></div>
+          <p data-md="229">四月六日的中午，我还坐在一家叫 Bar Smak 的餐馆里，对着菜单，一行一行地辨认波兰文。</p>
+        </div>
+        <div class="writing still">
+          <p data-md="231" id="auschwitz" data-stop="奥斯维辛">第二天，去了奥斯维辛。</p>
+          <p data-md="233">翻回四月七日的聊天记录，那天下午，我发过一条很短的消息。</p>
+          <blockquote><p data-md="235" class="voice">我在4号房。</p></blockquote>
+          
+          <p data-md="239">以前在历史书里读到这里，合上书，窗外仍旧是一个再寻常不过的下午。</p>
+          
+          <p data-md="243" class="emphasis"><strong>从前读到奥斯维辛，翻过那一页，书里就到了别处。那天，我站在那一页里。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-6" aria-labelledby="title-245">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Venezia · Pisa · Firenze</div><h2 id="title-245" data-md="245"><span class="phrase">六、我有过好几次</span><span class="phrase">初到威尼斯的清晨</span></h2></div>
+        <div class="writing venice">
+          <p data-md="247" id="venice" data-stop="威尼斯">离开克拉科夫，我去了威尼斯找朋友。</p>
+          <p data-md="249">我们住在岛外，每天坐火车进岛。</p>
+          
+          <p data-md="253">火车驶上跨海长桥，陆地退去，水面铺开。车厢里有人低头看手机，我等着威尼斯从水面上慢慢站起来。</p>
+          
+          <p data-md="257">去威尼斯也像赶着去上班。先看时刻表，确认站台，再担心手里的票究竟要不要打卡。</p>
+          <p data-md="259">还留着一张二十四小时通票。四月八日十六点十五分起，至四月九日十六点十四分止。</p>
+          <figure class="pass" aria-label="威尼斯二十四小时通票，4 月 8 日 16 点 15 分至 4 月 9 日 16 点 14 分">
+          <div class="stub" aria-hidden="true">
+            <svg viewbox="0 0 79 52" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1">
+              <path d="M4 29h71l-10 11H15zM14 29V16h50v13M21 16V9h26v7M33 9V3h7M51 16V8h8v8M10 16h57M20 22h5m7 0h5m7 0h5m6 0h4M5 47q5-4 10 0t10 0t10 0t10 0t10 0t10 0t10 0"></path>
+            </svg>
+            <b>24<span>h</span></b>
+          </div>
+          <div class="validity" aria-hidden="true">
+            <div class="pass-name">VENEZIA <span>2026</span></div>
+            <div class="pass-time"><time datetime="2026-04-08T16:15"><small>08 APR</small>16:15</time><i></i><time datetime="2026-04-09T16:14"><small>09 APR</small>16:14</time></div>
+          </div>
+        </figure>
+          <p data-md="261">原来“在威尼斯过一天”，竟可以说得这样精确。</p>
+          <p data-md="263">从圣卢西亚火车站出来，别处该找出租车了。威尼斯把一条大运河摆在你面前。</p>
+<div class="album row"><button class="print" data-paint="14" aria-label="放大查看 · 威尼斯码头" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="威尼斯码头" src="1ebe786f1cc7b8c2c1.webp"></button><button class="print" data-paint="13" aria-label="放大查看 · 大运河" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="大运河" src="2f2045b6af312ab344.webp"></button></div>
+          
+          
+          <p data-md="269">晚上，坐火车回岛外。</p>
+          
+          <p data-md="273">这一趟，我便有了好几次初到威尼斯的清晨。</p>
+        </div>
+        <div class="spread reverse arno">
+          <figure>
+          <div role="img" aria-label="佛罗伦萨的老桥和红穹顶倒映在阿诺河上" class="watercolour firenze"></div>
+          <figcaption lang="it">Firenze</figcaption><div class="album quiet"><button class="print" data-paint="15" aria-label="放大查看 · 比萨斜塔冰淇淋" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="比萨斜塔冰淇淋" src="3fc9986d8f7d645608.webp"></button></div>
+        </figure>
+        <div class="writing">
+          <p data-md="275" id="pisa-one" data-stop="比萨 · 去程">离开威尼斯以后，继续坐火车，去了比萨，又到了佛罗伦萨。</p>
+          <p data-md="277" id="florence" data-stop="佛罗伦萨">比萨的斜塔，佛罗伦萨的红穹顶，都得仰头看。</p>
+          <p data-md="279">低头看，流过两座城市的，竟是同一条阿诺河。</p>
+          
+          <p data-md="283" id="pisa-two" data-stop="比萨 · 回程">从比萨去佛罗伦萨，我逆着河水的来路。再回比萨，才和它同了方向。</p>
+
+        </div>
+        </div>
+        <div class="writing">
+          
+          <p data-md="287">下一站，罗马。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-7" aria-labelledby="title-289">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Roma</div><h2 id="title-289" data-md="289"><span class="phrase">七、所有的路，</span><span class="phrase">原来真的可以通往罗马</span></h2></div>
+        <div class="writing">
+          <p data-md="291" id="rome" data-stop="罗马">我实在很喜欢罗马。</p>
+          
+          
+          
+          <p data-md="299">有些城市需要你拿着地图，仔细寻找它的历史。</p>
+          <p data-md="301">在罗马，历史有时甚至会挡住你去吃晚饭的路。</p>
+          <div class="leaf right"><div class="passage"><p data-md="303">走到许愿池附近，隔着几条窄巷，水声先到了。</p>
+          <p data-md="305">到了池边，看人们背过身，把硬币连同各自的心事一起抛进水里。</p>
+</div><figure><div class="album solo"><button class="print" data-paint="19" aria-label="放大查看 · 许愿池" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="许愿池" src="cbf63b57a40216a215.webp"></button></div></figure></div>
+          
+          <p data-md="309">我喜欢这里关于重返罗马的传说。世界上值得许的愿望有那么多，罗马偏替远道而来的人想好了第一个。</p>
+          <p data-md="311">希望有一天，能够再回到这里。</p>
+          <p data-md="313" id="vatican" data-stop="梵蒂冈博物馆">推开教堂沉重的门，眼睛得等一会儿，才看得清穹顶上的画。</p>
+          <p data-md="315">在梵蒂冈博物馆，走过长长的回廊。几百年前有人把一生最好的年华留在这里，几百年后，我买一张票，抬头便能看见。</p>
+<div class="album wide"><button class="print" data-paint="17" aria-label="放大查看 · 圣彼得广场" type="button" style="--ratio:1.3333333333333333"><img loading="lazy" decoding="async" width="1448" height="1086" alt="圣彼得广场" src="f1e5aed9df25ce6b95.webp"></button></div>
+          <p data-md="317">还有古罗马斗兽场。</p>
+          
+          <p data-md="321">隔着残缺的拱门望出去，汽车照常驶过。古罗马和今天的罗马，就在同一条街上，各过各的日子。</p>
+          
+<div class="album row"><button class="print" data-paint="18" aria-label="放大查看 · 斗兽场" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="斗兽场" src="11d5be33caf85a36f2.webp"></button><button class="print" data-paint="16" aria-label="放大查看 · 罗马的意大利面" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="罗马的意大利面" src="8646724e7556fde5e2.webp"></button></div>
+          
+          <p data-md="327">可要我说，在罗马最幸福的时刻，倒常常在饭点。</p>
+          
+          <p data-md="331">走了一整天的路，终于在一家餐馆里坐下来，面前有一盘热气腾腾的意大利面，而明天醒来，我还在罗马。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-8" aria-labelledby="title-333">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Edinburgh</div><h2 id="title-333" data-md="333">八、爱丁堡的寻常日子</h2></div>
+        <div class="writing">
+          <p data-md="335" id="edinburgh-studies" data-stop="爱丁堡">从意大利回来，在爱丁堡休息了一阵。</p>
+          <p data-md="337">改简历，投申请，和朋友打德州、去健身房、打瓦罗兰特。</p>
+          
+          
+          <p data-md="343">牌局散了，还要把公共牌重新摆出来，争论刚才哪一步出了问题。</p>
+          <p data-md="345">游戏说好只打两局。赢了觉得手感正好，输了又觉得总不能以这样一局收场。</p>
+<div class="album row"><button class="print" data-paint="22" aria-label="放大查看 · 车窗外的爱丁堡" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="车窗外的爱丁堡" src="21d46b858cba89b769.webp"></button><button class="print" data-paint="21" aria-label="放大查看 · 牌局" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="牌局" src="380095cb8ae9a7cc53.webp"></button><button class="print" data-paint="20" aria-label="放大查看 · 健身房" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="健身房" src="93777789906031b6b0.webp"></button></div>
+          
+          <p data-md="349">下午打开电脑。投资、咨询、FA，北京、上海，招聘信息看了一页又一页。</p>
+          
+          <p data-md="353" class="emphasis"><strong>我急着知道自己的将来，却又在过着一段将来很难再拥有的日子。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-9" aria-labelledby="title-355">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Mediterraneo</div><h2 id="title-355" data-md="355"><span class="phrase">九、把行李留在房间里，</span><span class="phrase">去往下一座城市</span></h2></div>
+        <div class="writing">
+          <div class="leaf left"><div class="passage"><p data-md="357">后来，朋友订了 MSC 环地中海的邮轮。</p>
+          <p data-md="359" id="barcelona-cruise" data-stop="巴塞罗那 · 登船">我从爱丁堡飞去巴塞罗那登船。</p>
+          <p data-md="361">往常刚弄清楚住处附近哪家餐馆好吃，便得收拾箱子，检查床头有没有落下充电器。</p>
+          
+          <p data-md="365">这回总算可以把衣服好好挂起来。晚上睡回自己的房间，第二天走上甲板，眼前已经换了一座城市。</p>
+          <p data-md="367">那些日子，连睡觉都在赶路。</p>
+</div><figure><div class="album solo"><button class="print" data-paint="25" aria-label="放大查看 · 邮轮甲板" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="邮轮甲板" src="35884e4fa770fbaae7.webp"></button></div></figure></div>
+          
+          
+          <div class="leaf right"><div class="passage"><p data-md="373" id="malta" data-stop="马耳他">这趟旅程里，给我留下最深印象的，是马耳他的蓝洞。</p>
+          <p data-md="375">还有我的一头脏辫。</p>
+          <p data-md="377">岩壁底下的海水近乎靛青，太阳照到的地方又是清亮的蓝绿色。岸上的石头晒成了蜂蜜的颜色。</p>
+</div><figure><div class="album solo"><button class="print" data-paint="26" aria-label="放大查看 · 马耳他蓝洞" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="马耳他蓝洞" src="0e7046234bb041cb04.webp"></button></div><figcaption>Malta</figcaption></figure></div>
+          <p data-md="379">后来听说那里出了事故。</p>
+          <p data-md="381">心里沉了一下。记忆里，那片海还一直是出游那天的模样。</p>
+          <p data-md="383">于是也更加觉得，有些平安无事地度过的寻常日子，原来已经很值得庆幸。</p>
+          
+          <p data-md="387">过几年再翻照片，那头脏辫大概还会逗我笑。人年轻的时候，总该偶尔对自己的头发做点什么，给往后的自己留些无从抵赖的证据。</p>
+          
+          
+<div class="album row"><button class="print" data-paint="24" aria-label="放大查看 · 脏辫之后" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="脏辫之后" src="d648717958252310dd.webp"></button><button class="print" data-paint="23" aria-label="放大查看 · 暮色中的船尾浪" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="暮色中的船尾浪" src="658383021a4d5debbd.webp"></button></div>
+          <p data-md="393" class="emphasis"><strong>风景往往是可以重游的，照片里那个年纪的自己，却只有这么一回。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-10" aria-labelledby="title-395">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Newcastle</div><h2 id="title-395" data-md="395"><span class="phrase">十、在纽卡斯尔</span><span class="phrase">临时下车</span></h2></div>
+        <div class="writing">
+          
+          
+          
+          <p data-md="403">在爱丁堡，和朋友看见一辆救护车，聊起保险费。我还很惋惜，来了英国这么久，保险一次也没用上，有些亏。</p>
+          
+          <p data-md="407">第二天，报应就来了。</p>
+          <p data-md="409">在从爱丁堡前往伦敦的火车上，我搬行李箱时，把肩膀弄脱臼了。</p>
+          
+          
+          
+          
+          <p data-md="419" id="newcastle" data-stop="纽卡斯尔">熬了整整两个小时，在纽卡斯尔下车，直奔医院。</p>
+          
+          
+          <p data-md="425">别的城市都有一张长长的行程单。唯独纽卡斯尔，我的全部行程，只有一个急诊科。</p>
+<div class="album row"><button class="print" data-paint="27" aria-label="放大查看 · 急诊走廊" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="急诊走廊" src="15a6d5943b45650f4b.webp"></button><button class="print" data-paint="28" aria-label="放大查看 · 输液" type="button" style="--ratio:1.7768331562167907"><img loading="lazy" decoding="async" width="1672" height="941" alt="输液" src="a5b3033052d8a2c96e.webp"></button></div>
+          <p data-md="427">肩膀复位以后，我又回到火车站，重新坐上了去伦敦的火车。</p>
+          <p data-md="429">胳膊可以暂时离开它原来的位置，伦敦却无论如何还是要去的。</p>
+          
+          
+          
+          <p data-md="437">看来，在国外，实在不能轻易以为周围没人听得懂中文。</p>
+          <p data-md="439" class="emphasis"><strong>年初在芬兰，坐在前排的司机听得懂。</strong></p>
+          <p data-md="441" class="emphasis"><strong>到了英国，连老天爷也听得懂。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-11" aria-labelledby="title-443">
+        <div class="chapter-title"><div class="place" aria-hidden="true">London</div><h2 id="title-443" data-md="443"><span class="phrase">十一、暂且做几天</span><span class="phrase">英格兰人</span></h2></div>
+        <div class="writing">
+          <p data-md="445" id="london" data-stop="伦敦">在伦敦，终于住进了心心念念的 Canary Wharf。</p>
+          
+          
+          
+          
+          
+          
+          
+          <p data-md="461">金丝雀码头的玻璃幕墙把天空分成许多块。傍晚，楼里的灯一层层亮起来，落进水里，又多出半座城市。</p>
+          <p data-md="463">学了这么多年金融，许多过去只在课本、新闻和实习材料里见过的名字，就这样堂而皇之地出现在每天散步的路上。</p>
+          <p data-md="465">可真住到了这里，我每天考虑得更多的，反而是今天去哪里逛，晚上吃些什么。</p>
+          <p data-md="467">有一天去了格林威治，隔着泰晤士河，远远看见金丝雀码头。</p>
+          
+          <p data-md="471">站在一处原本应该拍照留念的风景前，忽然能够抬起手，指着远处的一片楼宇说，我就住在那边。</p>
+          
+          
+          
+          
+          
+          <p data-md="483">从前每一次离开伦敦回家，都要去国王十字车站，搭一趟四个多小时的火车。</p>
+          <p data-md="485">而那段日子，在伦敦逛累了，坐上几站地铁，便可以回家。</p>
+        </div>
+      </section>
+      <section class="chapter" id="summer" aria-labelledby="title-487">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Barcelona · Porto</div><h2 id="title-487" data-md="487"><span class="phrase">十二、七月，</span><span class="phrase">地中海与大西洋</span></h2></div>
+        <div class="writing">
+          
+          <p data-md="491">七月十日凌晨，我还在给一条胳膊找个安睡的位置。</p>
+          <p data-md="493">到了当天晚上，已经在给自己找一张飞往巴塞罗那的机票。</p>
+          
+        </div>
+        <div class="spread gaudi">
+          <figure>
+          <button class="print" data-paint="29" aria-label="放大查看 · 巴特罗之家" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="巴特罗之家" src="e9dea382b04f293e5a.webp"></button>
+          <figcaption lang="ca">Casa Batlló</figcaption>
+        </figure>
+        <div class="writing">
+          <div class="days">
+          <p data-md="497" id="barcelona" data-stop="巴塞罗那 · 重游">七月十三日，我说“巴塞罗那必须<em>去</em>”。</p>
+          <p data-md="499">七月十九日，我说“我们<em>在</em>巴特罗之家”。</p>
+          </div>
+          <p data-md="501">从“去”到“在”，中间隔了六天。</p>
+          <p data-md="503">赶上世界杯决赛，街边酒吧里的人全望着屏幕。我忽然想起半年前的西班牙。</p>
+          
+        </div>
+        </div>
+        <div class="writing sea">
+          
+          
+          <p data-md="511">一月的马德里，大家等着钟声响起。</p>
+          <p data-md="513">七月的巴塞罗那，大家等着一个进球。</p>
+          
+          <div class="leaf left"><div class="passage"><p data-md="517" id="portugal" data-stop="葡萄牙 · 波尔图">离开巴塞罗那，又去了葡萄牙的波尔图。</p>
+          <p data-md="519">对于波尔图，我蓄谋已久。具体到一只蛋挞。</p>
+          <p data-md="521">酥皮薄得经不起太认真地对待，稍稍用力，便落下一桌细碎的金黄。</p>
+          <p data-md="523">有些食物千里迢迢地去吃，多少带着些郑重其事的期待。好在那只蛋挞没有辜负我。</p>
+</div><figure><div class="album quiet"><button class="print" data-paint="32" aria-label="放大查看 · 葡式蛋挞" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="葡式蛋挞" src="69b18c3ac8d90da31a.webp"></button></div></figure></div>
+          <p data-md="525">傍晚，去了观景台看日落。</p>
+          
+          <p data-md="529">天光从红屋顶退到窗玻璃上，又从一排排窗户里落进杜罗河里。</p>
+<div class="album solo"><button class="print" data-paint="31" aria-label="放大查看 · 波尔图日落" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="波尔图日落" src="6f8cb24f3fb65636bd.webp"></button></div>
+          <p data-md="531">最后，我从桥上走了回来。</p>
+          <p data-md="533">以前看日落，总先查好几点几分。那天最舍不得走的时候，那个准确的时间早已过去了。</p>
+          
+          
+          <p data-md="539" class="emphasis"><strong>从观景台到桥的另一端，我把一场日落，又多走出了一座桥的长度。</strong></p>
+<div class="album wide"><button class="print" data-paint="30" aria-label="放大查看 · 波尔图大桥" type="button" style="--ratio:1.3333333333333333"><img loading="lazy" decoding="async" width="1448" height="1086" alt="波尔图大桥" src="07e02421bec330e050.webp"></button></div>
+          <div class="azulejos" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-13" aria-labelledby="title-541">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Paris</div><h2 id="title-541" data-md="541"><span class="phrase">十三、巴黎，</span><span class="phrase">终于又见面了</span></h2></div>
+        <div class="writing">
+          <p data-md="543" id="paris-two" data-stop="巴黎 · 重游">于是，终于可以写第二遍巴黎了。</p>
+          <p data-md="545">上一次离开，把大半个巴黎留给了将来。</p>
+          <p data-md="547">好在，那时候的将来，来得很快。</p>
+          
+<div class="album row"><button class="print" data-paint="35" aria-label="放大查看 · 巴黎铁塔" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="巴黎铁塔" src="265eda182a1d562c26.webp"></button><button class="print" data-paint="34" aria-label="放大查看 · 巴黎街头比耶" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="巴黎街头比耶" src="30a0fe0a7b1a4d69a4.webp"></button></div>
+          <p data-md="551">又去了卢浮宫，又去了奥赛博物馆，又去了橘园美术馆。</p>
+          
+          <p data-md="555">这回在卢浮宫，肯为一幅叫不上名字的画多停一会儿。在由火车站改建的奥赛博物馆，抬头望了望那面大钟。</p>
+          <p data-md="557">这一年，我搭过那么多趟火车，在那么多座车站里匆匆忙忙地寻找站台。到了巴黎，竟然可以在一座旧车站里，心安理得地消磨掉一个下午。</p>
+          <p data-md="559">那面钟依旧一丝不苟地走着，钟下的人却早已不必赶路了。</p>
+          
+        </div>
+        <div class="spread reverse seine">
+          <figure>
+          <button class="print" data-paint="33" aria-label="放大查看 · 塞纳河边与铁塔合影" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="塞纳河边与铁塔合影" src="6daaee37107988ba09.webp"></button>
+          
+        </figure>
+        <div class="writing">
+          <p data-md="563">后来，又坐了一次塞纳河游船。</p>
+          
+          
+          <p data-md="569">船还没转过弯，已经隐约知道，前面会看见什么。</p>
+          <p data-md="571">第一次来到巴黎，我觉得往后还要再来好多次。</p>
+          <p data-md="573">第二次离开，嫌“好多次”太含糊，索性立了一条规矩。</p>
+          <p data-md="575" class="emphasis"><strong>往后每一次来欧洲，我都要来一趟巴黎。</strong></p>
+        </div>
+        </div>
+        <div class="writing">
+          
+          
+          <p data-md="581">只是巴黎这一项，往后便不再写“可选”了。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-14" aria-labelledby="title-583">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Edinburgh</div><h2 id="title-583" data-md="583"><span class="phrase">十四、爱丁堡</span><span class="phrase">借给我的半个下午</span></h2></div>
+        <div class="writing">
+          <p data-md="585" id="dissertation" data-stop="爱丁堡 · 论文">回爱丁堡写论文。</p>
+          
+          <p data-md="589">爱丁堡入夏以后，天黑得很迟。吃过晚饭，窗外还亮堂堂的，仿佛一天过完，又白得了半个下午。</p>
+          <p data-md="591">那时总觉得来得及。</p>
+          <p data-md="593">论文来得及改，想去的地方来得及去，至于毕业以后往哪儿走，还可以再想一想。</p>
+          <p data-md="595">我把 218 家中国商业银行从 2012 年到 2024 年的数据排进表格，研究开展供应链金融以后，银行是否更愿意承担风险。</p>
+          
+          <p data-md="599">八月初，写论文的间隙，我还认真研究过另一桩风险。</p>
+          <div class="clubs" aria-hidden="true"><i>7♣</i><i>8♣</i></div><p data-md="601">手里一张梅花七，一张梅花八，别人翻牌前全下了，我到底跟不跟？</p>
+          <p data-md="603">银行创新与风险分析这个专业，我还真是选对了。</p>
+          
+          <p data-md="607">十三年的数据，够我研究一家银行为什么愿意冒险。至于自己该去哪个城市、进哪家公司，倒一直没算出来。</p>
+          <p data-md="609">论文终于写完了。</p>
+          <p data-md="611">收拾行李，登上回国的飞机，开始找工作。</p>
+          <p data-md="613">那个夏天过去，我迎来了记事以来第一个不用开学的九月。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-15" aria-labelledby="title-615">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Shanghai</div><h2 id="title-615" data-md="615"><span class="phrase">十五、那个秋天，</span><span class="phrase">我向许多人介绍了自己</span></h2></div>
+        <div class="writing">
+          <p data-md="617" id="job-search" data-stop="秋招">回国以后，很快便投入了秋招。</p>
+          <p data-md="619">电脑里依旧有许多表格。上一张表里，纵向排列着 218 家商业银行的名字。下一张表里，填来填去，都是我自己。</p>
+          <p data-md="621">姓名、学历、实习经历、意向城市、期望薪资、到岗时间。</p>
+          <p data-md="623">一年多的日子，填进教育经历那一栏，只消在两个日期之间画一条横线。</p>
+          <p data-md="625">2025.09—2026.12。</p>
+          <p data-md="627">我花了一年多的时间，把这条横线过完了。</p>
+          <p data-md="629">这个秋天，我还反复练习着一件事。如何在一分钟里，向一个初次见面的人，讲完自己的二十几年。</p>
+          
+          <blockquote><p data-md="633" class="voice">您好，我叫孙铭辰。本科毕业于对外经济贸易大学金融学专业，硕士就读于爱丁堡大学商学院……</p></blockquote>
+          <p data-md="635">余下的五十几秒，倒是几易其稿。</p>
+          <p data-md="637">面咨询，面战投，面 FA 和 VC，几段实习得各排一次先后。</p>
+          <p data-md="639">练得久了，连自己走过的弯路也能讲得笔直。</p>
+          <p data-md="641">可我自己，偏偏喜欢那几个拐弯的地方。</p>
+          <p data-md="643">为了面试，我替一家国有自来水公司想过还能从哪里挣钱，也算过一副运动 AI 眼镜能从 GoPro 和大疆手里抢走多少用户。</p>
+          
+          
+          <p data-md="649">看公司，动辄要判断未来三五年。轮到我，连三个月后会在哪座城市醒来都说不准。</p>
+          
+          <p data-md="653">一场面试，在对方的日历里占四十分钟。在我这里，还得算上此前几个晚上，以及事后反复琢磨的那句没答好的话。</p>
+          <p data-md="655">有时还没等到结果，我已经在心里替自己上了几天班。</p>
+          <p data-md="657">住在哪个区，几点起床，地铁要坐多久。</p>
+          <p data-md="659" class="emphasis"><strong>那个秋天，我已经在许多种可能的人生里，短暂地生活过一阵子。</strong></p>
+          <p data-md="661">后来，我搬来了上海。</p>
+          <h3 data-md="663" id="putuo" data-stop="在普陀安顿下来">在普陀安顿下来</h3>
+          
+          <p data-md="667">从前，上海和北京、深圳并排，挤在意向城市那一栏。</p>
+          <p data-md="669">现在，它有了上下班的路线，和住处附近几家可以解决晚饭的店。</p>
+          <p data-md="671">我开始在上海实习，一边工作，一边继续寻找适合自己的机会。</p>
+          <p data-md="673">在普陀，我一头扎进了 AI 基础设施的世界。</p>
+          
+          
+          <p data-md="679">上午还在问一块 PCB 究竟是什么，到了下午，已经开始琢磨一家做存储互联芯片的公司，凭什么能够从博通手里抢下一部分市场。</p>
+          <p data-md="681">一个陌生名词，往往牵出另外五个。原本只想花半个小时，抬起头，天色已经换了。</p>
+          
+          <p data-md="685">我喜欢听创业者讲他花了许多年才解决的问题，也喜欢在终于听懂以后，试着用几句简单的话，重新讲给别人听。</p>
+          <p data-md="687">过去几年，我从 FA 去了 VC，又从 VC 回到 FA。面试时常有人问我，为什么在两者之间来回选择。</p>
+          <p data-md="689">简历上兜了好大一个圈子，到了会议室，两边不过隔着一张桌子。</p>
+          <p data-md="691">坐在创业者身边，我想，怎么用短短十分钟，替他讲清楚一路走来的那几年？</p>
+          <p data-md="693">换到桌子另一头，我又想，倘若这笔钱由我做主，我有没有眼光，也有没有胆量，去相信他还没走过的那几年？</p>
+          <p data-md="695">这两件事，我都很想做。</p>
+          
+        </div>
+      </section>
+      <section class="chapter" id="chapter-16" aria-labelledby="title-699">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Bruxelles</div><h2 id="title-699" data-md="699"><span class="phrase">十六、我的申根签证，</span><span class="phrase">还剩下两座城市</span></h2></div>
+        <div class="writing">
+          <p data-md="701">十一月，到了该回爱丁堡参加毕业典礼的时候。</p>
+          
+          <p data-md="705">二月，学校在课表上空出一周，容我飞去纽约过年。十一月，轮到我从上海的工作和面试里腾出几天，回一趟学校。</p>
+          <p data-md="707">筹划行程时，翻开护照，忽然发现自己的申根签证竟然还在有效期内。</p>
+          <p data-md="709">自从经历了纽卡斯尔的那趟急诊，我已经不大敢随便感慨什么东西没用上，实在太亏了。</p>
+          <p data-md="711">于是这一次，我什么也没说。</p>
+          <p data-md="713">默默地把去程安排在了布鲁塞尔转机，回程安排在了阿姆斯特丹转机。</p>
+          
+          
+          <p data-md="719" id="brussels" data-stop="布鲁塞尔">十一月二十日，布鲁塞尔。</p>
+          <p data-md="721">抵达布鲁塞尔以后，我做的第一件事，是研究怎样离开布鲁塞尔。</p>
+          <p data-md="723">八点四十二分那趟车到不到南站？再去沙勒罗瓦机场要多久？把这些弄清楚，才好放心地进城。</p>
+          
+          
+          <p data-md="729">沿着石板路，经过一家家巧克力店，走到大广场。满眼金色的纹样，一时不知道先抬头看哪栋楼。</p>
+          
+<div class="album row"><button class="print" data-paint="36" aria-label="放大查看 · 布鲁塞尔大广场" type="button" style="--ratio:1.3333333333333333"><img loading="lazy" decoding="async" width="1448" height="1086" alt="布鲁塞尔大广场" src="2b353e8357859f4e38.webp"></button><button class="print" data-paint="37" aria-label="放大查看 · 撒尿小童" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="撒尿小童" src="a0cc45ab6798bfe753.webp"></button></div>
+          
+          
+          <p data-md="737">在 Brasserie Ommegang 研究午饭，翻译完菜单，又郑重地补了三个字。</p>
+          <p data-md="739">“一个人。”</p>
+          <p data-md="741">刚出国时，找车站、换车、独自进餐厅，哪一样都得做一番功课。如今，转个机也敢给自己安排一趟旅行了。</p>
+          
+          <p data-md="745">留学这一年，有几门功课，成绩单上查不到。</p>
+          <p data-md="747">譬如怎样在语言不通的地方把自己安顿好，独自吃完一顿饭，又兴致勃勃地去往下一个地方。</p>
+          <p data-md="749">还有怎样在一张机票所允许的短短几个小时里，给自己多挣得一座布鲁塞尔。</p>
+          
+          <p data-md="753">下一站，爱丁堡。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-17" aria-labelledby="title-755">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Edinburgh</div><h2 id="title-755" data-md="755"><span class="phrase">十七、这一次，</span><span class="phrase">学校念了我的名字</span></h2></div>
+        <div class="writing">
+          <p data-md="757" id="graduation" data-stop="爱丁堡 · 毕业典礼">十一月，爱丁堡把夏天借给我的那半个下午收了回去。</p>
+          <p data-md="759">四点钟，天便暗了。</p>
+          
+          
+          
+          
+          
+          
+          <p data-md="773">在此之前，硕士学位的结果已经公布。</p>
+          <p data-md="775"><em>Master of Science in Banking Innovation and Risk Analytics.</em></p>
+          <p data-md="777"><em>With Merit.</em></p>
+          
+          
+          <p data-md="783">临近毕业典礼，我还在四处打听，商学院的学位袍是什么颜色？里面穿什么？几点去哪里报到？</p>
+          <p data-md="785">如今想想，倒和从前每一次开学时没有什么两样。</p>
+          
+          <p data-md="789">只是这一次，报到之后，没有下一张课表了。</p>
+          
+          <p data-md="793">一封邮件就能说清的事，学校仍旧肯花上一整天。</p>
+          <p data-md="795">打开礼堂的门，请已经飞往各地的人回来，再坐到一起。</p>
+          
+          <p data-md="799">然后，一个一个地，念过我们的名字。</p>
+          <p data-md="801">那个秋天，我已经在太多场合主动向别人介绍过自己。</p>
+          <p data-md="803">“您好，我叫孙铭辰。”</p>
+          <p data-md="805">后面还得接上学校、专业、实习经历，以及为什么我适合眼前这个岗位。</p>
+          
+          <p data-md="809">可在毕业典礼上，终于有那么一次，我什么也不必解释。</p>
+          <p data-md="811" class="emphasis"><strong>有人替我念出了名字。</strong></p>
+          <p data-md="813">我只需要听见它，走上前去。</p>
+          
+          
+          
+          <p data-md="821">没有人需要在走上台以前，先回答自己毕业以后准备做什么。</p>
+          
+          
+          
+          
+          
+          
+          <p data-md="835">当时只顾整理衣服、找朋友、拍照。告别这件事，常常要迟一些才赶上来。</p>
+          
+          <p data-md="839">或许要到哪天翻出这张照片，我才会想起，那是我最后一次以学生的身份站在这里。</p>
+<div class="album solo"><button class="print" data-paint="38" aria-label="放大查看 · 毕业照" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="毕业照" src="95ee79794e768b18da.webp"></button></div>
+          
+          
+          
+          <p data-md="847">走下礼堂的台阶，前面终于没有一所非去不可的学校了。</p>
+          <p data-md="849">天地忽然宽阔起来。</p>
+          <p data-md="851">宽阔得让人有些兴奋，也有些不知所措。</p>
+          
+          <p data-md="855" class="emphasis"><strong>那一年，我终于写完了所有需要按时交上去的答卷。往后的题目，得自己出了。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-18" aria-labelledby="title-857">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Edinburgh</div><h2 id="title-857" data-md="857">十八、典礼结束以后</h2></div>
+        <div class="writing">
+          <p data-md="859" id="reunion" data-stop="与老朋友重逢">要是让我给毕业典礼的流程单再添几项，我会写上这些。</p>
+          <p data-md="861">见见上学时候的朋友，喝一杯 Guinness，打一场德州扑克，去几家惦记了很久的餐厅。</p>
+          
+          
+          
+          
+          
+          <p data-md="873">坐到老朋友中间，连自我介绍的那一分钟都省了。</p>
+          <p data-md="875">他们早就认识我了。</p>
+          <div class="leaf right"><div class="passage"><p data-md="877">又喝上了 Guinness。</p>
+          <p data-md="879">杯子里，深色的酒液与奶白色的泡沫慢慢分开。</p>
+          
+</div><figure><div class="album quiet"><button class="print" data-paint="40" aria-label="放大查看 · 爱丁堡的Guinness" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="爱丁堡的Guinness" src="c6d313f4afe7c5b4c9.webp"></button></div></figure></div>
+          <p data-md="883">几个月前聊到一半的话，竟也能从那半句接着往下说。</p>
+          
+          <p data-md="887">这一次回来，我还终于吃到了 L'Artigiano Edinburgh。</p>
+          <p data-md="889">上学时无数次从这家意大利餐厅门前经过，每一次都想，改天一定去。</p>
+          
+          
+          <p data-md="895">后来从上海出发，途经布鲁塞尔，绕了大半个地球，才终于走进它的门。</p>
+          <p data-md="897">从前放学路过的时候，总觉得还有明天。</p>
+          
+          
+          <p data-md="903">等到真正有空的时候，自己竟然已经毕业了。</p>
+          
+          
+          <p data-md="909">后来，又和朋友们坐在一起打了德州扑克。</p>
+          
+          <p data-md="913">仿佛这几个月的分别，只是谁临时离开牌桌出去接了个电话。等到重新坐下，恰好又轮到自己发牌。</p>
+          <p data-md="915">我一直觉得，德州扑克里最动听的一句话，大概是“再来一把”。</p>
+<div class="album wide"><button class="print" data-paint="39" aria-label="放大查看 · 再来一把" type="button" style="--ratio:1.7768331562167907"><img loading="lazy" decoding="async" width="1672" height="941" alt="再来一把" src="d7e4c1f57effde40fa.webp"></button></div>
+          
+          <p data-md="919">而在那样一个即将分别的日子里，我也很愿意让这个“再”字，多延续一会儿。</p>
+          <p data-md="921">离开爱丁堡以前，又去吃了梧桐小馆。</p>
+          <p data-md="923">上一次临别前，吃的也是这一家。</p>
+          
+          
+          
+          
+          
+          
+          
+          
+          <p data-md="941" class="emphasis"><strong>要和同一群人道两次别，其间，至少得有过一次重逢。</strong></p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-19" aria-labelledby="title-943">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Amsterdam · Edinburgh</div><h2 id="title-943" data-md="943"><span class="phrase">十九、欧洲的</span><span class="phrase">最后一个下午</span></h2></div>
+        <div class="writing november">
+          <p data-md="945" id="amsterdam" data-stop="阿姆斯特丹">离开爱丁堡，最后一站是阿姆斯特丹。</p>
+          
+          <p data-md="949">十一月二十八日，早上抵达史基浦机场，晚上飞上海。中间，够我坐一趟火车进城。</p>
+          
+          
+          <p data-md="955">运河边的房子窄窄的，高高的，有几栋微微向前倾，仿佛也想探出身来，看看水里的自己。</p>
+          
+<div class="album row"><button class="print" data-paint="43" aria-label="放大查看 · 阿姆斯特丹运河" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="阿姆斯特丹运河" src="9f8190b8f07529ddec.webp"></button><button class="print" data-paint="41" aria-label="放大查看 · 阿姆斯特丹的教堂" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="阿姆斯特丹的教堂" src="e5ff08d4baaa9b51fe.webp"></button></div>
+          <p data-md="959">十一月底的欧洲，已经渐渐有了圣诞节的气息。</p>
+          <p data-md="961">年初在圣诞老人村喝的那杯热红酒，倒像还没凉。</p>
+          
+          <p data-md="965">中午坐在 The Pantry，对着菜单上两份荷兰套餐，迟迟拿不定主意。</p>
+          <p data-md="967">究竟选 A，还是选 B？</p>
+          <p data-md="969">从马德里的 Taberna el Arco 到阿姆斯特丹的 The Pantry，我在欧洲的这一年，竟由两张看不太懂的菜单，圆满地首尾相接。</p>
+          
+          
+          <p data-md="975">而这一次，吃完午饭，逛完剩下的街道，我知道自己该往机场走了。</p>
+        </div>
+        <div id="return">
+        <div class="writing">
+          <p data-md="977" id="edinburgh" data-stop="回爱丁堡">从前每趟旅行，最后那张票的目的地，总有一个熟悉的名字。</p>
+          <p data-md="979" class="lead"><em>Edinburgh.</em></p>
+          <p data-md="981">倘若把这一年所有的归途都写上，爱丁堡大概是纸上出现次数最多的城市。</p>
+          <p data-md="983">去完北欧，回爱丁堡。去完美国，回爱丁堡。去了两次巴黎，便也回了两次爱丁堡。</p>
+          <p data-md="985">可在列举自己这一年去过哪些地方的时候，我却很容易把它漏掉。</p>
+          <p data-md="987">因为那时候，总觉得爱丁堡算不上旅行。</p>
+          
+          
+<div class="album solo"><button class="print" data-paint="42" aria-label="放大查看 · 爱丁堡晚霞" type="button" style="--ratio:0.75"><img loading="lazy" decoding="async" width="1086" height="1448" alt="爱丁堡晚霞" src="d2dd6efd6138c7a36b.webp"></button></div>
+          <p data-md="993">去纽约，去罗马，去巴黎。</p>
+          <p data-md="995">唯独说到爱丁堡，自然而然地，要换一个字。</p>
+        </div>
+          <figure class="hometown">
+        <img src="a41c9732f569959865.webp" width="1774" height="887" alt="傍晚的爱丁堡，远处的城堡、钟楼和渐渐亮起的万家灯火" loading="lazy">
+        <figcaption><p data-md="997">回。</p></figcaption>
+      </figure>
+        <div class="writing far">
+          <p data-md="999">而从今往后，再和人聊起苏格兰，大概要说，有机会的话，真想再去一趟爱丁堡。</p>
+          <p data-md="1001" class="emphasis"><strong>原来一座城市，是从换了一个动词开始远的。</strong></p>
+        </div>
+        </div>
+        <div class="writing">
+          <p data-md="1003">那晚在阿姆斯特丹登机，说起自己的去处，倒很自然。</p>
+          
+          
+          
+          <p data-md="1011" id="back-shanghai" data-stop="回上海" class="lead">回上海。</p>
+          <p data-md="1013">飞机尚未起飞，那个在过去一年里属于爱丁堡的“回”字，已经先我一步，抵达了上海。</p>
+        </div>
+      </section>
+      <section class="chapter" id="chapter-20" aria-labelledby="title-1015">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Shanghai</div><h2 id="title-1015" data-md="1015">二十、从普陀到巨鹿路</h2></div>
+        <div class="writing">
+          <p data-md="1017" id="shanghai" data-stop="上海 · 换工作">回到上海，电脑一打开，又是行业报告、融资材料和待确认的面试时间。</p>
+          
+          
+          <p data-md="1023">后来，我换了一份工作。</p>
+          
+          
+          
+          <p data-md="1031">一家公司的未来尚且可以做出乐观、中性与悲观三种情形的预测，轮到自己的人生，却只能亲自走进其中一种。</p>
+          
+          <p data-md="1035">紧接着，我又搬了一次家。</p>
+          <p data-md="1037">第一次，是搬来上海。</p>
+          <p data-md="1039">第二次，是在上海搬家。</p>
+          <p data-md="1041">两句话相差不过几个字，中间却多出了一段可以称作从前的日子。</p>
+          <p data-md="1043">如今再经过普陀，我已经可以指着某个方向，跟身边的人说，我刚来上海的时候，就住在那边。</p>
+          
+          <p data-md="1047" id="julu" data-stop="巨鹿路 · 新家">而新家的地址，落在了巨鹿路。</p>
+          
+          <p data-md="1051">这一年，我住过拉普兰的小木屋，住过纽约朋友家，住过威尼斯岛外和金丝雀码头，还住过一间每天醒来都会换一幅窗外风景的船舱。</p>
+          <p data-md="1053">那些住处，大多在抵达的第一天，就已经知道了离开的日期。</p>
+          <p data-md="1055">而这一次，终于可以把行李箱好好地收起来了。</p>
+          
+          <p data-md="1059">眼下最费心的，是给蓝沙发和老木地板挑块地毯。</p>
+          <p data-md="1061">一米六乘两米三，还是一米八乘两米？</p>
+          <p data-md="1063">茶几要买多高，坐在地上玩桌游才舒服？</p>
+          <p data-md="1065">再往旁边挪一挪，还能不能多坐一个人？</p>
+          <p data-md="1067">十二月里，我还曾经问过一个问题。</p>
+          <p data-md="1069">“你觉得我是一个什么样的人？”</p>
+          <p data-md="1071">听完一番关于学习、工作和职业规划的评价，我忍不住追问了一句。</p>
+          <blockquote><p data-md="1073" class="voice">这只是工作，我的日常呢？</p></blockquote>
+          
+          <p data-md="1077">花了整整一个秋天，亲手把日常从自我介绍里一句一句删掉的人，正是我自己。</p>
+          <p data-md="1079">删掉了北极圈里会说中文的司机，赫尔辛基的锅包肉，四个人跑去公园的那段路。还有那头脏辫，那盘炸鸡，那几场迟迟不肯散的牌局。</p>
+          
+          
+          <p data-md="1085">删到最后，终于能够在一分钟之内，把自己介绍得清清楚楚。</p>
+          <p data-md="1087">可倘若真的只剩下那一分钟，这一年未免太短了。</p>
+          <p data-md="1089">好在，到了十二月的最后几天，我还有机会坐下来，把它们一件一件地写回来。</p>
+        </div>
+      </section>
+    </section>
+    <section id="end" aria-labelledby="title-1091">
+        <div class="chapter-title"><div class="place" aria-hidden="true">Julu Road</div><h2 id="title-1091" data-md="1091">尾声｜等门铃响</h2></div>
+      <div class="writing last">
+        <div class="dateline">Shanghai <i></i> December</div>
+          <p data-md="1093" id="epilogue" data-stop="上海的冬天">写到这里，已经是上海的冬天。</p>
+          <p data-md="1095">二〇二六年，快要过去了。</p>
+          
+          
+          <p data-md="1101">让年初的我见到现在的我，他大概要问，论文写完了吗？毕业顺利吗？后来去了哪座城市？</p>
+          
+          <p data-md="1105">我会挑几件得意的事告诉他。至于保险费那句话，得赶在他说出口以前拦住他。</p>
+          <p data-md="1107">还有一件事，我很想告诉他。</p>
+          <p data-md="1109">二月在纽约，朋友给我留了一个吃年饭的位置。到了年底，我也有了一个可以请朋友来坐坐的家。</p>
+          <p data-md="1111">从前放假，收拾好行李，说声“开学见”，就算约好了重逢。</p>
+          <p data-md="1113" class="voice">往后，再没有一个九月替我们约好重逢。</p>
+          <p data-md="1115">想念谁，便要自己去见。想一起吃饭，便得认真约个日子，买好饮料，看看茶几旁边还缺几个坐垫。</p>
+          
+          <p data-md="1119">从前总是去赴别人的约，如今，终于也轮到我来开门了。</p>
+          
+          <p data-md="1123">一月一日，我坐在马德里的一张餐桌前，盘算着吃完这顿饭，还能走多远。</p>
+          <p data-md="1125">十二月快过完了，我坐在上海巨鹿路的新家里，盘算着一张小小的茶几旁，能围坐多少人。</p>
+          
+          <p data-md="1129">明年还想去许多地方，想亲手促成几桩自己真心看好的生意。</p>
+          <p data-md="1131">也想有些无所事事的周末。朋友临时起意，发来一句“出来坐坐”，而我恰好有空。</p>
+          <svg class="grapes" viewbox="0 0 88 79" aria-hidden="true"><path d="M43 28Q43 11 59 5M45 22Q34 5 17 12Q26 31 45 22M48 18Q63 9 65 18T58 19" fill="none" stroke="#788055" stroke-width="2.2" stroke-linecap="round"></path><circle cx="23" cy="32" r="6.3" fill="#a65955" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="37" cy="30" r="6.3" fill="#764050" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="51" cy="30" r="6.3" fill="#b26053" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="65" cy="32" r="6.3" fill="#823f4d" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="30" cy="44" r="6.3" fill="#a65955" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="44" cy="43" r="6.3" fill="#764050" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="58" cy="44" r="6.3" fill="#b26053" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="37" cy="56" r="6.3" fill="#823f4d" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="51" cy="56" r="6.3" fill="#a65955" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="44" cy="68" r="6.3" fill="#764050" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="76" cy="63" r="6.3" fill="#b26053" stroke="#fcf8f0" stroke-width="1.3"></circle><circle cx="11" cy="68" r="6.3" fill="#823f4d" stroke="#fcf8f0" stroke-width="1.3"></circle></svg><p data-md="1133">今年跨年，或许也可以买些葡萄。</p>
+          <p data-md="1135">多买一些，洗上满满一盘，放在茶几上。谁来了，便随手拿几颗。不必数着十二颗，也不必赶在最后一声钟响以前吃完。</p>
+          <p data-md="1137">反正往后的日子还长。</p>
+          <p data-md="1139">而我终于有了一个可以慢慢<span class="keep">过日子的地方。</span></p>
+      </div>
+      <figure class="at-home">
+        <img src="24e3003f585503b393.webp" loading="lazy" alt="窗边的上海新家，茶几上放着一壶茶、三只茶杯和几只橘子" width="1536" height="1024" id="tea">
+        <figcaption><p data-md="1141" id="doorbell" data-stop="等门铃响"><strong>上一个跨年夜，在马德里，我等着钟响。</strong></p><p data-md="1143"><strong>这一个跨年夜，在巨鹿路，我等着门铃响。</strong></p></figcaption>
+      </figure>
+      <div class="goodbye"><p data-md="1145"><em>孙铭辰</em></p><p data-md="1147"><em>二〇二六年岁末，于上海巨鹿路</em></p></div>
+      <div class="actions"><button id="revisit">重看画册</button>
+        
+        <a href="#cover">回到封面</a>
+      </div>
+    </section>
+  </article>
+</main>
+<dialog id="plates" aria-labelledby="plates-title"><div class="dialog-bar"><h2 id="plates-title">水彩画册 <small>01 — 46</small></h2><button class="close" aria-label="关闭画册" autofocus></button></div><div class="plate-grid"></div></dialog>
+
+<dialog id="route" aria-labelledby="route-title">
+  <div class="dialog-bar">
+    <h2 id="route-title">行程索引</h2>
+    <button class="close" type="button" aria-label="关闭目录" autofocus></button>
+  </div>
+  <nav aria-label="目录" class="stops">
+    <a href="#cover" class="contents-title">封面<span>从钟声到门铃</span></a>
+    <div class="group" data-start="opening" data-until="rovaniemi">
+      <a class="contents-title" href="#journey">开篇<span>写在二〇二六年的最后几天</span></a>
+    </div>
+    <div class="group" data-start="rovaniemi" data-until="tromso">
+      <a class="contents-title" href="#chapter-1">一<span>北纬六十六度以北</span></a>
+    </div>
+    <div class="group" data-start="tromso" data-until="new-york">
+      <a class="contents-title" href="#chapter-2">二<span>四个人，一座公园</span></a>
+    </div>
+    <div class="group" data-start="new-york" data-until="paris-one">
+      <a class="contents-title" href="#chapter-3">三<span>这一年，我过了两次年</span></a>
+    </div>
+    <div class="group" data-start="paris-one" data-until="krakow">
+      <a class="contents-title" href="#chapter-4">四<span>巴黎，先写一回</span></a>
+    </div>
+    <div class="group" data-start="krakow" data-until="venice">
+      <a class="contents-title" href="#chapter-5">五<span>两组动作之间，决定去一趟波兰</span></a>
+    </div>
+    <div class="group" data-start="venice" data-until="rome">
+      <a class="contents-title" href="#chapter-6">六<span>我有过好几次初到威尼斯的清晨</span></a>
+    </div>
+    <div class="group" data-start="rome" data-until="edinburgh-studies">
+      <a class="contents-title" href="#chapter-7">七<span>所有的路，原来真的可以通往罗马</span></a>
+    </div>
+    <div class="group" data-start="edinburgh-studies" data-until="barcelona-cruise">
+      <a class="contents-title" href="#chapter-8">八<span>爱丁堡的寻常日子</span></a>
+    </div>
+    <div class="group" data-start="barcelona-cruise" data-until="newcastle">
+      <a class="contents-title" href="#chapter-9">九<span>把行李留在房间里，去往下一座城市</span></a>
+    </div>
+    <div class="group" data-start="newcastle" data-until="london">
+      <a class="contents-title" href="#chapter-10">十<span>在纽卡斯尔临时下车</span></a>
+    </div>
+    <div class="group" data-start="london" data-until="barcelona">
+      <a class="contents-title" href="#chapter-11">十一<span>暂且做几天英格兰人</span></a>
+    </div>
+    <div class="group" data-start="barcelona" data-until="paris-two">
+      <a class="contents-title" href="#summer">十二<span>七月，地中海与大西洋</span></a>
+    </div>
+    <div class="group" data-start="paris-two" data-until="dissertation">
+      <a class="contents-title" href="#chapter-13">十三<span>巴黎，终于又见面了</span></a>
+    </div>
+    <div class="group" data-start="dissertation" data-until="job-search">
+      <a class="contents-title" href="#chapter-14">十四<span>爱丁堡借给我的半个下午</span></a>
+    </div>
+    <div class="group" data-start="job-search" data-until="brussels">
+      <a class="contents-title" href="#chapter-15">十五<span>那个秋天，我向许多人介绍了自己</span></a>
+    </div>
+    <div class="group" data-start="brussels" data-until="graduation">
+      <a class="contents-title" href="#chapter-16">十六<span>我的申根签证，还剩下两座城市</span></a>
+    </div>
+    <div class="group" data-start="graduation" data-until="reunion">
+      <a class="contents-title" href="#chapter-17">十七<span>这一次，学校念了我的名字</span></a>
+    </div>
+    <div class="group" data-start="reunion" data-until="amsterdam">
+      <a class="contents-title" href="#chapter-18">十八<span>典礼结束以后</span></a>
+    </div>
+    <div class="group" data-start="amsterdam" data-until="shanghai">
+      <a class="contents-title" href="#chapter-19">十九<span>欧洲的最后一个下午</span></a>
+    </div>
+    <div class="group" data-start="shanghai" data-until="epilogue">
+      <a class="contents-title" href="#chapter-20">二十<span>从普陀到巨鹿路</span></a>
+    </div>
+    <div class="group" data-start="epilogue">
+      <a class="contents-title" href="#end">尾声<span>等门铃响</span></a>
+    </div>
+  </nav>
+</dialog>
+
+<dialog id="viewer" aria-label="水彩画欣赏"><img alt=""><div><button aria-label="上一幅">←</button><span></span><button aria-label="下一幅">→</button><button aria-label="关闭">×</button></div><button class="read-here">读这一段</button></dialog>
+<script>
+'use strict';
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const masthead = $('#masthead');
+  const nav = Array.from(document.querySelectorAll('#chapters a'));
+  const chapters = nav.map(a => $(a.hash));
+  const route = $('#route');
+  const stops = Array.from(document.querySelectorAll('[data-stop]'));
+  const links = new Map();
+
+  for (const group of document.querySelectorAll('.group')) {
+    const from = stops.findIndex(s => s.id === group.dataset.start);
+    const to = group.dataset.until ? stops.findIndex(s => s.id === group.dataset.until) : stops.length;
+    const list = document.createElement('div');
+    list.className = 'stoplist';
+    for (const stop of stops.slice(from,to)) {
+      const a = document.createElement('a');
+      a.href = '#' + stop.id;
+      a.textContent = stop.dataset.stop;
+      list.append(a);
+      links.set(stop.id,a);
+    }
+    group.append(list);
+  }
+
+  let queued = false;
+  let now = -1;
+  const progress = $('.progress');
+  function updateReader() {
+    const y = window.scrollY;
+    masthead.classList.toggle('reading',y>12);
+    const total = Math.max(1, document.documentElement.scrollHeight-window.innerHeight);
+    progress.style.transform = 'scaleX(' + Math.min(1, Math.max(y/total,0)) + ')';
+    const current = chapters.reduce((r, el, i) => el.getBoundingClientRect().top < innerHeight*.40 ? i : r,0);
+    if (now !== current) {
+      nav.forEach((a,i) => {
+        if(i===current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+      now = current;
+    }
+    queued=false;
+  }
+  function scheduleUpdate() {
+    if(queued) return;
+    queued=true;
+    requestAnimationFrame(updateReader);
+  }
+  window.addEventListener('scroll',scheduleUpdate,{passive:true});
+  window.addEventListener('resize',scheduleUpdate);
+  window.addEventListener('pageshow',scheduleUpdate);
+  document.fonts.ready.then(scheduleUpdate);
+  updateReader();
+
+  for(const dialog of [route]){
+    dialog.querySelector('.close').addEventListener('click',() => dialog.close());
+    dialog.addEventListener('click',e => {
+      if (e.target !== dialog) return;
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+    });
+  }
+  $('.open-route').addEventListener('click',() => {
+    const here = stops.filter(el => el.getBoundingClientRect().top < innerHeight*.53).at(-1);
+    for (const link of links.values()) link.removeAttribute('aria-current');
+    if (here) links.get(here.id).setAttribute('aria-current','location');
+    route.showModal();
+    route.scrollTop=0;
+    if(here) {
+      const r=links.get(here.id).getBoundingClientRect();
+      if(r.bottom>innerHeight-45) route.scrollTop=Math.max(0, r.top-innerHeight*.57);
+    }
+  });
+  let highlight;
+  route.addEventListener('click',event => {
+    const a=event.target.closest('a');
+    if(!a) return;
+    const spot=$(a.hash);
+    if(!spot) return;
+    event.preventDefault();
+    route.close();
+    if(location.hash!==a.hash) history.pushState(null,'',a.hash);
+    spot.setAttribute('tabindex','-1');
+    spot.focus({preventScroll:true});
+    spot.addEventListener('blur',() => spot.removeAttribute('tabindex'),{once:true});
+    spot.scrollIntoView({block:'start'});
+    if(highlight) highlight.classList.remove('glint');
+    if(spot.hasAttribute('data-stop')) {
+      highlight=spot;
+      spot.classList.add('glint');
+      window.setTimeout(() => spot.classList.remove('glint'),2100);
+    }
+  });
+
+})();
+;(()=>{
+const v=document.querySelector('#viewer'),list=[...document.querySelectorAll('.print')],img=v.querySelector('img'),[prev,next,close]=v.querySelectorAll('button')
+let current=0,start
+function show(i){
+ current=(i+list.length)%list.length
+ const source=list[current].firstElementChild
+ img.src=source.src;img.alt=source.alt
+ v.querySelector('span').textContent=(current+1)+' / '+list.length+'　'+source.alt
+}
+list.forEach((b,i)=>b.onclick=()=>{show(i);v.showModal();close.focus()})
+prev.onclick=()=>show(current-1)
+next.onclick=()=>show(current+1)
+close.onclick=()=>v.close()
+v.onkeydown=e=>{if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click()}
+img.ontouchstart=e=>start=e.touches.length===1?e.touches[0].clientX:null
+img.ontouchend=e=>{if(start===null)return;let d=e.changedTouches[0].clientX-start;if(Math.abs(d)>50)show(current-Math.sign(d));start=null}
+})()
+;(()=>{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const book=$('#plates'),grid=$('.plate-grid'),viewer=$('#viewer'),art=all('.print'),running=$('.running'),resume=$('#resume')
+const sections=all('#journey,section.chapter,#end'),heads=all('.group .contents-title')
+const blocks=all('article [data-md]'),key='julu-short-line'
+let active=-1, pending=0, timer=0, mark
+try{mark=localStorage.getItem(key)}catch{}
+const saved=blocks.find(b=>b.dataset.md===mark)
+function nameOf(n){return n===0?'开篇':n===21?'尾声':sections[n].querySelector('h2').textContent}
+function sectionOf(el){return sections.indexOf(el.closest('section.chapter,#end,#journey'))}
+if(saved&&resume){
+ resume.textContent='接着读 · '+nameOf(sectionOf(saved)).split('、')[0]+(sectionOf(saved)>0&&sectionOf(saved)<21?'章':'')
+ resume.hidden=false
+ resume.onclick=e=>{e.preventDefault();saved.scrollIntoView({behavior:'instant'})}
+}
+function update(){
+ pending=0
+ let n=sections.findLastIndex(s=>s.getBoundingClientRect().top<innerHeight*.34)
+ if(n!==active){
+  active=n
+  running.textContent=n<0?'':nameOf(n)
+  running.href='#'+(sections[n]?.id||'cover')
+  heads.forEach((a,i)=>a.classList.toggle('here',i===n))
+ }
+ clearTimeout(timer)
+ if(n>=0)timer=setTimeout(()=>{
+ const b=blocks.find(b=>b.getBoundingClientRect().bottom>$('#masthead').offsetHeight+8)
+ if(b)try{localStorage.setItem(key,b.dataset.md)}catch{}
+ },400)
+}
+function queue(){if(!pending)pending=requestAnimationFrame(update)}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update()
+$('.open-route').addEventListener('click',()=>{
+ const link=heads[active]
+ if(link){const r=$('#route');r.scrollTop+=link.getBoundingClientRect().top-r.clientHeight*.32}
+})
+function gallery(){
+ if(!grid.childElementCount)art.forEach((a,i)=>{
+ const img=a.firstElementChild,button=document.createElement('button'),pic=new Image()
+ pic.loading='lazy';pic.src=img.src;pic.alt=img.alt
+ const label=document.createElement('span');label.textContent=String(i+1).padStart(2,'0')+'　'+img.alt
+ button.append(pic,label);grid.append(button)
+ button.onclick=()=>a.click()
+ })
+ book.showModal()
+}
+$('#gallery').onclick=$('#revisit').onclick=gallery
+book.querySelector('.close').onclick=()=>book.close()
+book.onclick=e=>{if(e.target===book&&e.clientX<book.getBoundingClientRect().left)book.close()}
+$('.read-here').onclick=()=>{
+ const a=art[Number(viewer.querySelector('span').textContent.split('/')[0])-1]
+ viewer.close();if(book.open)book.close()
+ a.focus({preventScroll:true});a.scrollIntoView({block:'center',behavior:'instant'})
+}
+})()
+
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fcf6e9">
   <meta name="description" content="把这一年对折，马德里跨年夜的一颗葡萄，大概会骨碌碌地滚到上海巨鹿路的木地板上。">
   <meta name="robots" content="noindex,nofollow">
-  <title>从钟声到门铃 · 精简版</title>
+  <title>2026｜从钟声到门铃</title>
   <link rel="icon" href="499d1fe26165b5af07.svg" type="image/svg+xml">
   <style>
 @font-face{font-family:Ink;src:url(01e4e1a0f624a37f7b.woff2) format("woff2");font-display:swap}
@@ -493,6 +493,26 @@ article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="
 @media(min-width:901px){.chapter .spread{margin-block:3rem}.arno .album{width:43%}.seine figure{align-self:center;position:static}}
 @media(max-width:740px){.brand span{font-size:.85rem}.album.solo{width:80%}.leaf .album{width:78%}}
 
+
+@media screen {
+  article {font-size:calc(var(--reading-base,1.1875rem) * var(--reading-scale,1))}
+  @media(max-width:950px){article{--reading-base:1.1rem}}
+  @media(max-width:740px){article{--reading-base:1.0625rem}}
+}
+.type-size{display:flex;align-items:center;border:1px solid #a575504d;border-radius:22px;padding:2px;color:#704633}
+.type-size button{width:36px;height:34px;border-radius:20px;font-size:14px;letter-spacing:0}
+.type-size button:nth-child(2){font-size:16px}
+.type-size button:last-child{font-size:18px}
+.type-size button[aria-pressed=true]{color:#fffaf0;background:#983823}
+.type-size button[aria-pressed=false]:hover{background:#b8774520}
+@media(max-width:880px){#chapters{display:none}}
+@media(max-width:540px){
+ .tools{gap:3vw}
+ .type-size button{width:32px;height:32px}
+ #gallery svg,.open-route svg{display:none}
+ .running{min-width:0}
+}
+@media(max-width:370px){.bar{padding:0 3vw}.brand .logo{display:none}.reading .bar:has(.running:not(:empty)) .brand .logo{display:block;width:28px}}
 </style>
   
 <template id="licenses">Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font
@@ -716,7 +736,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <path d="M2 37C18 37 28 25 22 22S9 42 24 41Q34 41 44 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="3.1 4.4"></path>
         <use href="#airplane" x="33" y="2" width="41" height="37" transform="rotate(-8 53 22)"></use>
       </svg>
-      <span>手记 · 精简版</span>
+      <span>年终手记</span>
     </a>
     <a class="running" href="#journey"></a><div class="tools">
       <nav aria-label="章节导航" id="chapters">
@@ -1765,5 +1785,36 @@ $('.read-here').onclick=()=>{
 })()
 
 </script>
-</body>
+<script>
+;(()=>{
+ const group=document.createElement('div')
+ group.className='type-size'
+ group.setAttribute('role','group')
+ group.setAttribute('aria-label','正文字号')
+ const key='journal-2026-font-size', sizes={小:0.89,中:1,大:1.24}
+ function apply(label){
+   document.documentElement.style.setProperty('--reading-scale',sizes[label])
+   for(const b of group.children)b.setAttribute('aria-pressed',String(b.textContent===label))
+ }
+ for(const label of Object.keys(sizes)){
+   const b=document.createElement('button')
+   b.type='button'
+   b.textContent=label
+   b.title=label+'字号'
+   b.onclick=()=>{
+     const y=document.querySelector('#masthead').offsetHeight+16
+     const anchor=[...document.querySelectorAll('article [data-md],article figure,article .album')].find(el=>el.getBoundingClientRect().bottom>y)
+     const top=anchor?.getBoundingClientRect().top
+     apply(label)
+     if(top<innerHeight)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'})
+     try{localStorage.setItem(key,label)}catch{}
+   }
+   group.append(b)
+ }
+ document.getElementById('gallery').before(group)
+ let label
+ try{label=localStorage.getItem(key)}catch{}
+ apply(Object.keys(sizes).includes(label)?label:'中')
+})()
+</script></body>
 </html>

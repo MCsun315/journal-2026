@@ -487,6 +487,26 @@ article .writing p:is([data-md="613"],[data-md="659"],[data-md="471"],[data-md="
 #viewer button:focus-visible{outline-color:#ffedc4}
 #viewer button:focus:not(:focus-visible){outline:0}
 
+
+@media screen {
+  article {font-size:calc(var(--reading-base,1.1875rem) * var(--reading-scale,1))}
+  @media(max-width:950px){article{--reading-base:1.1rem}}
+  @media(max-width:740px){article{--reading-base:1.0625rem}}
+}
+.type-size{display:flex;align-items:center;border:1px solid #a575504d;border-radius:22px;padding:2px;color:#704633}
+.type-size button{width:36px;height:34px;border-radius:20px;font-size:14px;letter-spacing:0}
+.type-size button:nth-child(2){font-size:16px}
+.type-size button:last-child{font-size:18px}
+.type-size button[aria-pressed=true]{color:#fffaf0;background:#983823}
+.type-size button[aria-pressed=false]:hover{background:#b8774520}
+@media(max-width:880px){#chapters{display:none}}
+@media(max-width:540px){
+ .tools{gap:3vw}
+ .type-size button{width:32px;height:32px}
+ #gallery svg,.open-route svg{display:none}
+ .running{min-width:0}
+}
+@media(max-width:370px){.bar{padding:0 3vw}.brand .logo{display:none}.reading .bar:has(.running:not(:empty)) .brand .logo{display:block;width:28px}}
 </style>
 <template id="licenses">Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font
 Name &#x27;Source&#x27;. Source is a trademark of Adobe in the United States
@@ -1758,5 +1778,36 @@ $('.read-here').onclick=()=>{
 })()
 
 </script>
-</body>
+<script>
+;(()=>{
+ const group=document.createElement('div')
+ group.className='type-size'
+ group.setAttribute('role','group')
+ group.setAttribute('aria-label','正文字号')
+ const key='journal-2026-font-size', sizes={小:0.89,中:1,大:1.24}
+ function apply(label){
+   document.documentElement.style.setProperty('--reading-scale',sizes[label])
+   for(const b of group.children)b.setAttribute('aria-pressed',String(b.textContent===label))
+ }
+ for(const label of Object.keys(sizes)){
+   const b=document.createElement('button')
+   b.type='button'
+   b.textContent=label
+   b.title=label+'字号'
+   b.onclick=()=>{
+     const y=document.querySelector('#masthead').offsetHeight+16
+     const anchor=[...document.querySelectorAll('article [data-md],article figure,article .album')].find(el=>el.getBoundingClientRect().bottom>y)
+     const top=anchor?.getBoundingClientRect().top
+     apply(label)
+     if(top<innerHeight)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'})
+     try{localStorage.setItem(key,label)}catch{}
+   }
+   group.append(b)
+ }
+ document.getElementById('gallery').before(group)
+ let label
+ try{label=localStorage.getItem(key)}catch{}
+ apply(Object.keys(sizes).includes(label)?label:'中')
+})()
+</script></body>
 </html>

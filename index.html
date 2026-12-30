@@ -1961,5 +1961,117 @@ $('.read-here').onclick=()=>{
  play()
 })()
 </script>
-<!-- /music --></body>
+<!-- /music --><!-- desktop --><style media="screen and (min-width:1001px)">
+:root{--folio:min(84vw,76rem)}
+#masthead .bar{padding:0 5vw}
+#masthead .tools,#masthead #chapters{gap:clamp(15px,1.8vw,36px)}
+#masthead .running{min-width:0}
+#masthead:not(.reading){background:linear-gradient(#22170f6b,transparent);color:#fff9eb}
+#masthead:not(.reading) :is(.logo,.type-size,#music,#chapters a[aria-current]){color:inherit}
+#masthead:not(.reading) :is(.type-size,#chapters){border-color:#fff7}
+#masthead:not(.reading) #chapters a:after{background:#fff9eb}
+#cover .scene{inset:0;height:100%;mask-image:none}
+#cover .scene img{object-fit:cover;object-position:center 60%}
+#cover:before{inset:0;height:auto;background:linear-gradient(90deg,#231711c9,#37221691 52%,#2617100a),linear-gradient(#261d135c,transparent 45%,#261c113d)}
+#cover .soft-fold{display:none}
+#cover .title-block{top:50%;width:auto;left:10vw;align-items:flex-start;text-align:left;color:#fff8e9;text-shadow:0 2px 20px #28170577}
+#cover h1{font-size:clamp(5rem,min(7.7vw,13vh),10rem);color:inherit;text-shadow:inherit;letter-spacing:.055em;margin-left:-.07em}
+#cover .year,#cover .incipit{color:inherit}
+#cover .year{font-size:clamp(2rem,3vw,3.8rem)}
+#cover .year i:first-child{display:none}
+#cover .begin{background:#9e3926}
+#cover #resume{left:10vw;bottom:6%}
+article{--reading-base:clamp(19px,1.4vw,22px);line-height:1.93;letter-spacing:.025em}
+article .writing:not(.spread .writing){width:min(72vw,37em)}
+article .writing p{text-wrap:pretty}
+article .writing p+p{margin-top:.86em}
+article .chapter{margin-top:clamp(7rem,10vw,12rem);scroll-margin-top:calc(var(--bar) + 2rem)}
+article .chapter-title{width:min(80vw,64rem);margin-bottom:4.3rem}
+article .chapter-title .ordinal{display:none}
+article .chapter-title h2{font-size:clamp(2.5rem,3.55vw,4rem);color:#853a25;line-height:1.34}
+article .chapter-title .place{font-size:clamp(21px,1.7vw,30px);color:#9d4934}
+article .place[data-num]:before{content:attr(data-num);background:none;height:auto;width:auto;font-size:1.32em}
+article .place[data-num]:after{background:currentColor;height:1px;width:3.4rem;opacity:.56}
+article .leaf,article .chapter .spread{width:var(--folio);max-width:none;gap:6vw;margin-block:clamp(4rem,6vw,7rem)}
+article .leaf.right{grid-template-columns:1.12fr 1fr}
+article .leaf.left{grid-template-columns:1fr 1.12fr}
+article .leaf .album{width:100%;max-width:min(36rem,60svh)}
+article .leaf .album.quiet{width:84%;max-width:28rem}
+article .leaf .passage{min-width:0}
+article .leaf .chapter-title{width:100%;margin:0 0 2rem;text-align:left}
+article .leaf .place{justify-content:flex-start}
+article .leaf h2{text-wrap:pretty}
+article .leaf .days{margin-block:1.4em}
+article .album.row,article .album.wide{width:min(80vw,69rem);max-width:none;gap:2.3vw;margin-block:4rem}
+article .album.row .print img,article .album.wide .print img{max-height:80svh;object-fit:contain}
+article .chapter:has(>.panorama){scroll-margin-top:0}
+article .chapter-title.panorama{position:relative;isolation:isolate;width:100%;max-width:none;min-height:max(38rem,100svh);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:var(--bar) 8vw 3rem 10vw;margin:0 auto clamp(4rem,7vw,8rem);color:#fff8e9;background:#40342a;overflow:hidden;text-shadow:0 2px 15px #170b05a6}
+.panorama .backdrop,.panorama .shade{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center 55%;max-width:none}
+.panorama .backdrop{transform:scale(1.15)}
+.panorama .shade{z-index:-1;background:linear-gradient(90deg,#211816cf,#271e195c 54%,#2221),linear-gradient(0deg,#160f09a8,transparent 40%,#1b15132e)}
+article .panorama h2{font-size:clamp(3.5rem,min(5.3vw,9svh),7rem);color:inherit;text-align:left;max-width:81vw;margin:0 0 0 -.06em;letter-spacing:.03em;line-height:1.35}
+article .panorama h2 .phrase{display:block}
+article .panorama .place{color:inherit;justify-content:flex-start;margin-bottom:1.5rem}
+.panorama .next-line{position:absolute;bottom:7%;left:10vw;font:1.02rem var(--book);letter-spacing:.16em;padding:1rem 0}
+.panorama .next-line:hover{text-decoration:underline;text-underline-offset:.55em}
+.panorama small{position:absolute;bottom:calc(7% + 1rem);right:8vw;font:italic 1.35rem var(--roman);letter-spacing:.04em}
+#end .at-home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:var(--bar);margin-top:5rem;background:radial-gradient(ellipse at center,#fffaf0,transparent 73%)}
+#end .at-home img{width:min(81vw,108svh);max-height:69svh;object-fit:contain;margin:0 auto 2vh}
+#end .at-home p{font-size:clamp(1.75rem,min(3vw,4.6svh),3.5rem);line-height:1.55}
+@media(max-width:1190px){#masthead .running{display:none}#masthead .bar{padding:0 3vw}}
+</style>
+<script>
+;(()=>{
+ const media=matchMedia('screen and (min-width:1001px)')
+ const stages={2:[4,'Tromsø'],7:[17,'Piazza San Pietro'],12:[30,'Porto'],17:[null,'Edinburgh']}
+ const captions={1:'Rovaniemi',2:'Helsinki',7:'New York',11:'Paris',19:'Fontana di Trevi',25:'Mediterraneo',26:'Malta',32:'Porto',40:'Edinburgh'}
+ const undo=[]
+ function move(node,parent){
+   const slot=document.createComment('reader')
+   node.before(slot);parent.prepend(node)
+   undo.push(()=>slot.replaceWith(node))
+ }
+ function render(){
+  if(!media.matches){while(undo.length)undo.pop()();return}
+  document.querySelectorAll('section.chapter').forEach((section,index)=>{
+   const n=index+1,title=section.querySelector('.chapter-title'),place=title.querySelector('.place'),h=title.querySelector('h2')
+   place.dataset.num=String(n).padStart(2,'0')
+   const first=h.querySelector('.phrase')||h
+   const original=first.textContent
+   const numeral=original.match(/^[^、]+、/)?.[0]||''
+   const ordinal=document.createElement('span')
+   ordinal.className='ordinal';ordinal.textContent=numeral
+   first.replaceChildren(ordinal,original.slice(numeral.length))
+   undo.push(()=>{first.textContent=original;delete place.dataset.num})
+   if(stages[n]){
+    const [paint,caption]=stages[n]
+    const img=new Image()
+    img.alt='';img.className='backdrop';img.loading='lazy'
+    img.src=document.querySelector(paint===null?'.hometown img':'[data-paint="'+paint+'"] img').src
+    const shade=document.createElement('div'),more=document.createElement('button'),label=document.createElement('small')
+    shade.className='shade';label.textContent=caption
+    more.className='next-line';more.textContent='↓　向下阅读'
+    more.onclick=()=>title.nextElementSibling.scrollIntoView({block:'start'})
+    title.classList.add('panorama');title.append(img,shade,more,label)
+    undo.push(()=>{title.classList.remove('panorama');img.remove();shade.remove();more.remove();label.remove()})
+   }
+   const leaf=section.querySelector(':scope > .writing > .leaf:first-child')
+   if(leaf&&!stages[n])move(title,leaf.querySelector('.passage'))
+   if(n===7){
+    const spread=section.querySelector('.leaf'),passage=spread.querySelector('.passage')
+    while(spread.previousElementSibling)move(spread.previousElementSibling,passage)
+   }
+  })
+  document.querySelectorAll('.leaf figure').forEach(f=>{
+   if(f.querySelector('figcaption'))return
+   const text=captions[f.querySelector('[data-paint]')?.dataset.paint]
+   if(!text)return
+   const caption=document.createElement('figcaption')
+   caption.textContent=text;f.append(caption);undo.push(()=>caption.remove())
+  })
+ }
+ media.addEventListener('change',render);render()
+})()
+</script>
+<!-- /desktop --></body>
 </html>

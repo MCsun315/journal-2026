@@ -2020,9 +2020,60 @@ article .panorama .place{color:inherit;justify-content:flex-start;margin-bottom:
 #end .at-home p{font-size:clamp(1.75rem,min(3vw,4.6svh),3.5rem);line-height:1.55}
 @media(max-width:1190px){#masthead .running{display:none}#masthead .bar{padding:0 3vw}}
 </style>
+<style media="screen and (max-width:1000px)">
+#masthead:not(.reading),#masthead.reading.over{color:#fff9ef;background:linear-gradient(#24170d99,transparent);box-shadow:none;backdrop-filter:none}
+#masthead:is(:not(.reading),.over) :is(.type-size,#music,.logo){color:inherit;border-color:#fff7}
+#masthead.reading.over .running{display:none}
+#cover .scene{inset:0;height:100%;mask-image:none}
+#cover .scene img{object-fit:cover}
+#cover:before{height:100%;background:linear-gradient(150deg,#342019a6,#58351e70 44%,#391e0c11 78%),linear-gradient(0deg,#34140355,transparent 41%)}
+#cover .soft-fold{display:none}
+#cover .title-block{left:8vw;top:37%;align-items:flex-start;width:86vw;color:#fff9ee;text-shadow:0 2px 13px #2e140d66}
+#cover h1{color:inherit;font-size:min(12.5vw,5rem);margin-left:-.08em}
+#cover .year,#cover .incipit{color:inherit}
+#cover .year{font-size:2.1rem}
+#cover .year i:first-child{display:none}
+#cover .incipit{font-size:1rem;margin:1rem 0 2rem}
+#cover .begin{font-size:15px;padding:.8em 1.32em}
+article .writing:not(.spread .writing){width:min(87vw,36em)}
+article .chapter-title{text-align:left;width:87vw}
+article .chapter-title h2{font-size:clamp(27px,7.3vw,40px);text-wrap:pretty;color:#893b26}
+article .place{justify-content:flex-start;font-size:19px;color:#a04830}
+article .place:before{content:attr(data-num);font-size:1.32em;width:auto;height:auto;background:none}
+article .place:after{width:42px;height:1px;background:currentColor;opacity:.6}
+article .chapter-title.full{width:100%;position:relative;isolation:isolate;background:#241d1b;color:#fff8ed;display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:17vh 6vw 0 8vw;margin:0 auto 3rem}
+.full img,.full .wash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.full .wash{z-index:-1;background:linear-gradient(0deg,#150c08aa,#180f0bac 37%,#25140e22 75%,#24171277)}
+article .full h2{margin:0;font-size:min(8.4vw,3.5rem);line-height:1.45;letter-spacing:0;color:inherit;text-shadow:0 2px 13px #190f0d}
+.full .phrase{display:block}
+article .full .place{color:inherit;margin-bottom:1.1rem}
+.full footer{position:absolute;inset:auto 7vw 6vh 8vw;display:flex;justify-content:space-between;font-size:14px;align-items:center}
+.full footer i{font:italic 17px var(--roman)}
+article .leaf figure{margin:1.3rem auto}
+article .leaf figure .album{width:min(74vw,39vh)}
+article .leaf figcaption{font-size:18px}
+article .leaf figcaption:before,article .leaf figcaption:after{width:1.3rem}
+#chapter-7 .writing>p:first-child{font:1.7rem/1.5 var(--brush);color:#873d27}
+#chapter-7 .days{margin:1.25em 0 1.25em .35em}
+#chapter-7 .days p{margin-block:.4rem}
+#end .at-home{min-height:86svh;display:flex;flex-direction:column;justify-content:center}
+#end .at-home img{width:100%}
+#end .at-home p{font-size:4.8vw}
+article .chapter-title.full{overflow:hidden}
+article .full img{transform:scale(1.12)}
+article .full .place{justify-content:flex-start}
+article .full h2{text-align:left}
+#chapter-7 .days p{text-wrap:balance}
+#chapter-7 .writing p{text-wrap:pretty}
+article .chapter-title .ordinal{display:none}
+article .chapter:has(>.full){scroll-margin-top:-6.3rem}
+@media(max-height:500px){article .chapter-title.full{min-height:29rem;padding-top:3rem}}
+@media(min-width:741px){#end .at-home p{font-size:2.1rem}}
+</style>
 <script>
 ;(()=>{
  const media=matchMedia('screen and (min-width:1001px)')
+ const mobile=matchMedia('screen and (max-width:1000px)')
  const stages={2:[4,'Tromsø'],7:[17,'Piazza San Pietro'],12:[30,'Porto'],17:[null,'Edinburgh']}
  const captions={1:'Rovaniemi',2:'Helsinki',7:'New York',11:'Paris',19:'Fontana di Trevi',25:'Mediterraneo',26:'Malta',32:'Porto',40:'Edinburgh'}
  const undo=[]
@@ -2032,7 +2083,9 @@ article .panorama .place{color:inherit;justify-content:flex-start;margin-bottom:
    undo.push(()=>slot.replaceWith(node))
  }
  function render(){
-  if(!media.matches){while(undo.length)undo.pop()();return}
+  while(undo.length)undo.pop()()
+  const phone=mobile.matches
+  if(!media.matches&&!phone)return
   document.querySelectorAll('section.chapter').forEach((section,index)=>{
    const n=index+1,title=section.querySelector('.chapter-title'),place=title.querySelector('.place'),h=title.querySelector('h2')
    place.dataset.num=String(n).padStart(2,'0')
@@ -2052,9 +2105,20 @@ article .panorama .place{color:inherit;justify-content:flex-start;margin-bottom:
     shade.className='shade';label.textContent=caption
     more.className='next-line';more.textContent='↓　向下阅读'
     more.onclick=()=>title.nextElementSibling.scrollIntoView({block:'start'})
+    if(phone){
+     const foot=document.createElement('footer'),credit=document.createElement('i')
+     credit.textContent=caption
+     img.style.objectPosition=n===7?'49% 50%':'center'
+     shade.className='wash'
+     foot.append(more,credit)
+     title.classList.add('full');title.append(img,shade,foot)
+     undo.push(()=>{title.classList.remove('full');img.remove();shade.remove();foot.remove()})
+     return
+    }
     title.classList.add('panorama');title.append(img,shade,more,label)
     undo.push(()=>{title.classList.remove('panorama');img.remove();shade.remove();more.remove();label.remove()})
    }
+   if(phone)return
    const leaf=section.querySelector(':scope > .writing > .leaf:first-child')
    if(leaf&&!stages[n])move(title,leaf.querySelector('.passage'))
    if(n===7){
@@ -2065,12 +2129,34 @@ article .panorama .place{color:inherit;justify-content:flex-start;margin-bottom:
   document.querySelectorAll('.leaf figure').forEach(f=>{
    if(f.querySelector('figcaption'))return
    const text=captions[f.querySelector('[data-paint]')?.dataset.paint]
-   if(!text)return
+   if(!text||(phone&&!['1','19'].includes(f.querySelector('[data-paint]').dataset.paint)))return
    const caption=document.createElement('figcaption')
    caption.textContent=text;f.append(caption);undo.push(()=>caption.remove())
   })
  }
- media.addEventListener('change',render);render()
+ function setupHeader(){
+   const header=document.querySelector('#masthead')
+   const panels=Array.from(document.querySelectorAll('.chapter-title.full'))
+   const sync=()=>header.classList.toggle('over',panels.some(t=>{
+    const r=t.getBoundingClientRect()
+    return r.top<40&&r.bottom>106
+   }))
+   addEventListener('scroll',sync,{passive:true})
+   addEventListener('resize',sync)
+   sync()
+   undo.push(()=>{removeEventListener('scroll',sync);removeEventListener('resize',sync);header.classList.remove('over')})
+ }
+ let activeLayout
+ function updateLayout(){
+  const next=media.matches?'desktop':mobile.matches?'mobile':'print'
+  if(next===activeLayout)return
+  activeLayout=next
+  render()
+  if(mobile.matches)setupHeader()
+ }
+ mobile.addEventListener('change',updateLayout)
+ media.addEventListener('change',updateLayout)
+ updateLayout()
 })()
 </script>
 <!-- /desktop --></body>
